@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181816">
+  <title>Contact Kutello | Kutello</title>
+  <meta name="description" content="Tell us about your business, project and timeline. Contact Kutello about a website, campaign, creative project or technical integration.">
+  <meta property="og:title" content="Contact Kutello | Kutello">
+  <meta property="og:description" content="Tell us about your business, project and timeline. Contact Kutello about a website, campaign, creative project or technical integration.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kutello">
+  <meta property="og:locale" content="en_CA">
+  <link rel="icon" type="image/svg+xml" href="/assets/kutello.svg">
+  <link rel="preload" as="image" href="/assets/agency/sequence.webp" media="not all and (max-aspect-ratio: 1/1)" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/agency/portrait/sequence.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/editorial.css">
+  <script src="/vendor/lucide.min.js" defer></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-page="contact" data-world="2" data-site="kutello">
+<a class="skip-link" href="#page-content">Skip to content</a>
+<div class="landscape" id="landscape" data-scenes="/assets/agency/signal.webp /assets/agency/relay.webp /assets/agency/sequence.webp" aria-hidden="true">
+  <picture>
+    <source media="(max-aspect-ratio: 1/1)" data-scenes="/assets/agency/portrait/signal.webp /assets/agency/portrait/relay.webp /assets/agency/portrait/sequence.webp" srcset="/assets/agency/portrait/sequence.webp">
+    <img id="fallback" src="/assets/agency/sequence.webp" alt="" fetchpriority="high">
+  </picture>
+  <canvas id="world-canvas"></canvas><div class="landscape-shade"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<header class="masthead"><a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="145" height="39"></a>
+  <span class="masthead-caption">CREATIVE. DIGITAL. TECHNOLOGY.</span>
+  <nav class="header-nav" aria-label="Main navigation"><a href="/services/" data-nav="services">Services <span class="nav-count">04</span></a>
+    <a href="/about/" data-nav="about">About</a><a href="/contact/" data-nav="contact">Contact</a>
+    <button id="menu-open" class="menu-toggle" aria-haspopup="dialog" aria-label="Open navigation"><span></span><span></span></button>
+  </nav>
+</header>
+<main id="page-content" tabindex="-1" data-page="contact" data-world="2" data-site="kutello">
+<section class="journal-hero paper"><p class="eyebrow">Kutello / Contact</p><h1>Tell us what you<br>have in mind.</h1>
+    <div><span><a class="contact-email" href="mailto:KutelloMarketingSolutions@protonmail.com">KutelloMarketingSolutions@protonmail.com</a></span><p>Tell us about your business and where you need support. We’ll review your inquiry and discuss next steps with you.</p></div>
+    <a class="scroll-mark icon-link" href="#project">PREPARE AN INQUIRY <i data-lucide="arrow-down" aria-hidden="true"></i></a></section>
+  <section class="behind-world paper" id="project">
+    <div><p class="eyebrow">Project inquiry</p><h2 class="reveal">Start a<br>conversation.</h2></div>
+    <div class="material-sheet">
+      <p id="draft-help">Email us directly or use these optional fields to prepare a draft. Review and send it in your email app.</p>
+      <form id="inquiry" aria-describedby="draft-help" method="post" action="mailto:KutelloMarketingSolutions@protonmail.com" enctype="text/plain">
+        <label>Name<input name="Name" autocomplete="name" maxlength="80"></label>
+        <label>Company<input name="Company" autocomplete="organization" maxlength="100"></label>
+        <label>Email address<input name="Email" type="email" autocomplete="email" maxlength="120"></label>
+        <label>Website URL<input name="Website" type="url" autocomplete="url" maxlength="180"></label>
+        <label>Service of interest<select name="Service"><option value="">Open to suggestions</option>
+          <option>Web Design &amp; Development</option><option>E-commerce &amp; Shopify</option><option>Website Management</option><option>Email Marketing</option><option>Paid Media</option><option>Design &amp; Creative</option><option>Video Production</option><option>AI &amp; Automation</option>
+          <option>Website Maintenance</option><option>Multiple services</option>
+        </select></label>
+        <label>Project details<textarea name="Project" rows="5" maxlength="800"></textarea></label>
+        <label>Estimated budget (CAD)<input name="Budget" maxlength="80"></label>
+        <label>Preferred timeline<input name="Timeline" maxlength="80"></label>
+        <button type="submit" class="line-link">Open email draft <i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
+        <p role="status"></p>
+      </form>
+    </div>
+  </section>
+<footer class="site-footer">
+    <div class="footer-intro"><p class="eyebrow">Planning your budget</p>
+      <a class="line-link" href="/pricing/">View service options <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    <a href="/" class="footer-wordmark" aria-label="Kutello home">KUTELLO</a>
+    <div class="footer-bottom"><span>© KUTELLO 2026</span>
+      <nav aria-label="Footer"><a href="/services/">Services</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+      <a class="back-top" href="#page-content">Back to top <i data-lucide="arrow-up" aria-hidden="true"></i></a></nav>
+      <span>CLEAR DIRECTION. LASTING VALUE.</span>
+    </div>
+  </footer>
+</main>
+  <div class="global-controls"><button class="sound-control" id="sound" aria-pressed="false" aria-label="Turn ambient sound on"><i class="sound-icon sound-off-icon" data-lucide="volume-x" aria-hidden="true"></i><i class="sound-icon sound-on-icon" data-lucide="audio-lines" aria-hidden="true"></i><span id="sound-label">Sound off</span></button><span class="control-divider"></span><button id="motion" class="motion-control" aria-pressed="true" aria-label="Pause animated effects"><i data-lucide="sparkles" aria-hidden="true"></i><span id="motion-label">Motion on</span></button></div>
+  <div class="page-progress" aria-hidden="true"><i id="page-progress-fill"></i></div>
+  <div class="route-curtain" id="route-curtain" aria-hidden="true"><span>KUTELLO</span><span id="route-label">Kutello</span></div>
+  <p class="sr-only" id="announcement" aria-live="polite"></p>
+<dialog class="site-menu" id="site-menu" aria-labelledby="menu-title">
+  <div class="menu-head"><a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="145" height="39"></a><button id="menu-close" class="text-button">Close <i data-lucide="x" aria-hidden="true"></i></button></div>
+  <div class="menu-body">
+    <div class="menu-intro"><p class="eyebrow">Kutello</p><h2 id="menu-title">Our<br>services.</h2><a class="line-link" href="/services/">Explore our services <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    <nav class="menu-worlds" aria-label="Services and agency">
+      <a class="menu-world" href="/services/#digital"><span class="menu-number">01</span><span>Digital Experiences</span><img src="/assets/agency/menu/portal.webp" alt="" width="216" height="144" loading="lazy"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <a class="menu-world" href="/services/#marketing"><span class="menu-number">02</span><span>Marketing &amp; Growth</span><img src="/assets/agency/menu/broadcast.webp" alt="" width="216" height="144" loading="lazy"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <a class="menu-world" href="/services/#creative"><span class="menu-number">03</span><span>Creative &amp; Content</span><img src="/assets/agency/menu/aperture.webp" alt="" width="216" height="144" loading="lazy"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <a class="menu-world" href="/services/#technology"><span class="menu-number">04</span><span>Technology &amp; Automation</span><img src="/assets/agency/menu/conduit.webp" alt="" width="216" height="144" loading="lazy"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <div class="menu-small"><a href="/">Home</a><a href="/about/">About</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a></div>
+    </nav>
+  </div>
+</dialog>
+</body>
+</html>

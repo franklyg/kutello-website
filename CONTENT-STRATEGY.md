@@ -1,0 +1,114 @@
+# Kutello website content strategy
+
+## Positioning and audience
+
+Kutello brings strategy, design, technology and marketing together to create digital experiences that serve a clear purpose. We work with businesses establishing an online presence, improving an existing website or store, planning campaigns and simplifying operations.
+
+A prospective client should understand the business need each service addresses, what we deliver, how we work together and how to begin a conversation. A client with a defined brief should be able to go straight to scope and prices.
+
+The brand promise is **Clear direction. Thoughtful execution. Lasting value.** Show this through specific decisions, deliverables and limitations. Follow [Brand voice](BRAND-VOICE.md) for tone, terminology and Canadian English.
+
+The website brief sets the public discipline names, positioning and brand promise. The 2027 brand guidelines preview uses different groupings and a different promise for collateral. Keep the website brief’s wording here. Both sources emphasize clarity, restraint and the existing website design system.
+
+## Audit and content map
+
+The starting project was OTHERWHERE, an interactive atlas. It had ten static pages, three WebP landscapes, WebGL scenes, generated ambient audio, a motion preference, a modal menu and animated navigation. There was no agency copy, service catalogue, pricing page, contact handler or live CMS. The Sanity and Prismic themes in the download archive are separate from the running site.
+
+| Page or route | Purpose and editorial decision | Existing pattern |
+| --- | --- | --- |
+| `/` | Introduce Kutello, the four disciplines, shared decisions and three ways to work together. The headline “Digital work with intent.” fits the two-line hero. The other scenes introduce services and process. | Scene selector, circular link, pinned passage, destination grid, featured note, three note cards and footer |
+| `/about/` | Explain how the business problem guides the work. Cover collaboration and the five steps in one place. | About hero, image and text, numbered manifesto, colophon and notes grid |
+| `/services/` | Help readers find a discipline and a relevant service. Each homepage card and menu row links to its corresponding section. | Journal introduction and two-column material sheets |
+| `/services/<service>/` | Explain a concrete need, the work, deliverables, options, rates and contact path. | Article heading, image, sticky aside and body with service tables and expandable comparisons |
+| `/pricing/` | Compare seven package categories and nine separate rates. Explain project payments, monthly commitments and third-party costs. | Journal and notes headings, material sheet rules, responsive tables |
+| `/contact/` | Offer direct email and an optional project brief. | Journal introduction, two-column material sheet, labelled fields and line link |
+| `/otherwhere/` and `/otherwhere/about/` | Preserve the original homepage and project explanation separately from agency messaging. | Original atlas identity, navigation, interactions and assets |
+| `/worlds/` and `/field-notes/` | Keep both original indexes and their six detail pages at their existing URLs. The menu and footer link back to Kutello. | Atlas preview, three interactive journeys, journal and three articles |
+
+The atlas is presented as an interactive study. It carries no claim of a client relationship or commercial result. No portfolio, testimonials, awards or FAQ were added. Existing pages already answer the supported questions about scope and pricing.
+
+### Design boundaries
+
+Keep the original Arial and Helvetica stack, ink and paper colours, responsive gutter, asymmetric grid, fixed controls, scroll reveals, page transitions and reduced-motion behaviour. The opening pages use the project’s existing material and journal styles. The Kutello header uses the supplied vector wordmark. The original OTHERWHERE mark remains in the atlas.
+
+The fourth discipline required a fourth grid position. The additional rules in `editorial.css` accommodate the logo, image crops, process descriptions, service links, comparison tables, inquiry fields and longer text at responsive widths. The new journal introductions use the atlas’s opening height to keep fixed playback controls clear of the first content row.
+
+Kutello uses [eight original brutalist scenes](IMAGE-DIRECTION.md) in place of the atlas landscapes. Three serve as animated backgrounds and still-image fallbacks. Four represent the disciplines. A bridge illustrates collaboration. The eight service pages each have a distinct cover. Keep the vermilion accent in the artwork and preserve the existing interface colours. Otherwhere continues to use its three original landscapes.
+
+## Service architecture
+
+| Discipline | Dedicated pages | What belongs here |
+| --- | --- | --- |
+| [Digital Experiences](services/index.html#digital) | [Web Design & Development](services/web-development/index.html), [E-commerce & Shopify](services/e-commerce/index.html), [Website Management](services/website-management/index.html) | Responsive sites, CMS work, custom development, storefronts, ongoing improvements and separate maintenance |
+| [Marketing & Growth](services/index.html#marketing) | [Email Marketing](services/email-marketing/index.html), [Paid Media](services/paid-media/index.html) | Campaign planning, email automation, Google Ads, Meta Ads, conversion optimization and reporting |
+| [Creative & Content](services/index.html#creative) | [Design & Creative](services/design/index.html), [Video Production](services/video-production/index.html) | Graphic, product and UI/UX design, advertising assets, short-form videos and brand hero videos |
+| [Technology & Automation](services/index.html#technology) | [AI & Automation](services/ai-automation/index.html) | Chatbots, business tools, workflow automation, API integrations, technical consulting and web applications |
+
+Website management and maintenance share a page so readers can compare ongoing improvement hours with routine technical care. The two services have separate prices. Describe AI tools in terms of the task, the limits and the point where a person reviews or takes over.
+
+## Partnership and action language
+
+The homepage introduces project work, ongoing support and specialized help. The About page explains how **Understand**, **Define**, **Create**, **Refine** and **Evolve** translate into decisions, feedback and optional support after delivery.
+
+| Reader intent | Link or action | Destination |
+| --- | --- | --- |
+| Understand the offer | Explore our services | `/services/` |
+| Review the process | Explore our approach | `/about/#process` |
+| Compare fees | View service options or Compare all rates | `/pricing/` |
+| Discuss a need | Start a conversation, Get in touch or Discuss your project | `/contact/` |
+| Prepare a message | Open email draft | The visitor’s email app, addressed to KutelloMarketingSolutions@protonmail.com |
+
+The form has eight optional fields. It prepares an editable email with the details the visitor enters. The visitor must send the email. The page also displays the address for people without a configured email app. The website has no submission storage, email delivery confirmation or response-time promise.
+
+## Approved pricing reference
+
+Section 10 of the website brief defines the prices to publish. The amounts agree with `Kutello_Services_and_Pricing_2027_Refined.pdf` in the adjacent Kutello Documents folder. Use the 2027 catalogue for package details, limits and engagement terms. All figures are **Canadian dollars before applicable taxes**. A plus sign denotes a starting price. The live tables share the records in [scripts/catalogue.js](scripts/catalogue.js).
+
+| Service | Basic | Advanced | Premium |
+| --- | ---: | ---: | ---: |
+| Web development | $2,500+ | $6,500+ | $15,000+ |
+| E-commerce development | $4,000+ | $9,000+ | $20,000+ |
+| Email marketing | $1,500/mo | $2,800/mo | $4,200/mo |
+| Paid media | $750/mo | $1,500/mo | $2,500+/mo |
+| Website management | $750/mo | $1,500/mo | $3,000/mo |
+| Website maintenance | $250/mo | $500/mo | $1,000/mo |
+| Video production | $2,000 | $3,500 | $5,000 |
+
+- **Web development** ranges from template setup and content population through custom sections on a template to bespoke design and development.
+- **Email marketing** includes 4, 8 or 12 campaigns each month. **Website management** allocates 4, 8 or 16 service hours each month.
+- **Paid media** covers Google Ads or Meta Ads at Basic, both at Advanced and comprehensive management of both at Premium. Advertising spend is separate. The Premium fee is the greater of $2,500 per month or 15% of monthly advertising spend.
+- **Video production** covers 4, 8 or 12 videos per bundle. Each finished video runs 30–90 seconds. Bundles include pre-production, high-end standard editing, colour grading, captions and royalty-free music. Confirm filming requirements and schedules during scoping.
+
+| Standalone service | Rate |
+| --- | ---: |
+| AI chatbot integration | $1,500 |
+| Brand hero video | Starting at $1,500 |
+| Video pre-production | $500 flat |
+| Filming | $1,000/day |
+| Video post-production | $50/hour |
+| Web design | $60/hour |
+| Product and UI/UX design | $60/hour |
+| Graphic design | $60/hour |
+| Custom development | $150/hour |
+
+The starting rate for a brand hero video includes pre-production and one filming day. Quote it separately and bill post-production at $50/hour according to the editing time required.
+
+### Scope and billing
+
+- Catalogue pages 2–3 cover the web and Shopify packages. Keep page counts, section limits, training, revisions and bug support with the service. Mark timelines as estimates. The client provides usable copy, imagery and product data. Additional features require separate scoping.
+- Pages 4, 6 and 8 distinguish recurring campaigns, ad management and video bundles. Keep platform subscriptions, sending fees and advertising budgets separate. Clients pay advertising spend directly to the platforms.
+- Pages 9–11 distinguish monthly management, maintenance, one-time AI integration and hourly support. Only management contracts specify acknowledgement times. Never apply those times to new inquiries or promise a resolution deadline. Standard chatbot integration includes training and 30 days of implementation bug support. Subscriptions, usage, content upkeep and complex integrations are separate.
+- Page 12 sets the project payment schedule at 50% deposit, 25% at design or implementation approval and 25% before launch. Retainers are billed in advance with a three-month initial commitment. Unused hours and deliverables do not carry over. Hosting, licences and other third-party costs are separate.
+
+## Maintenance and review
+
+Edit the shared catalogue in `scripts/catalogue.js`, agency sections and page templates in `scripts/build.js` and shared playback markup in `scripts/controls.html`. Run `npm run build` to regenerate the 13 agency HTML files. The ten atlas pages remain static and editable individually. Use `npm test` to check the generated pages and `npm run preview` for visual review. The project has no separate lint or type-check command.
+
+Keep one meaningful H1, unique titles and descriptions, accurate Open Graph text, concise alternative text for meaningful images and descriptive in-page links. There was no existing structured data. Review the menu, keyboard focus, reduced motion, pricing on narrow screens and the draft recipient after changes.
+
+### Future approvals
+
+- Check any revised catalogue before changing rates or expanding inclusions. Confirm whether to publish the additional email, media and fixed-price development options on pages 5, 7 and 11. These fall outside the website brief’s public pricing tables.
+- Confirm the public site origin and preferred social image before adding absolute sharing and canonical URLs.
+- Obtain permission and evidence before publishing any client work, logos, outcomes, testimonials, team details, credentials or company history.
+- Approve a delivery method and data handling terms before adding server-side submissions or a third-party form provider. A success message confirming receipt belongs only in a verified submission flow.
