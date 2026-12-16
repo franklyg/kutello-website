@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {disciplines, services, packages, rates, retainerTerms} from './catalogue.js';
+import {clients, projects} from './portfolio.js';
 
 // The static host caches styles, scripts and images for a year.
 const revision = async file => {
@@ -18,14 +19,14 @@ const number = i => String(i + 1).padStart(2,'0');
 const escape = text => text.replaceAll('&','&amp;').replaceAll('"','&quot;');
 const scenes = ['signal','relay','sequence'];
 const artwork = {
-  signal: 'A slate blue billboard with pale bars fading into dots above a volcanic plain',
-  relay: 'A silver radio telescope on a concrete base in a tidal inlet',
-  sequence: 'Blue glass set between staggered concrete fins on charcoal gravel',
-  portal: 'Nested concrete openings framing a mountain reflected in water',
-  broadcast: 'A monumental slate blue loudspeaker on a concrete plinth beside breaking waves',
-  aperture: 'An oversized camera lens reflecting an inverted mountain range',
-  conduit: 'Parallel steel pipes and a blue cable crossing dark basalt',
-  span: 'A narrow bridge linking two cliffs above a winding river'
+  signal: 'A headphone storefront open in a desktop design editor',
+  relay: 'An email campaign for a desk lamp shown on a phone beside the product photograph',
+  sequence: 'Slate blue colour swatches on a printed identity guide',
+  portal: 'An architecture website shown side by side on a laptop and a phone',
+  broadcast: 'Three running shoe posters on a concrete wall',
+  aperture: 'A Kutello clapperboard and a cinema lens on a concrete worktop',
+  conduit: 'An automated email sequence on a laptop screen',
+  span: 'A studio wall with website layouts pinned above a worktable'
 };
 const imageNames = [
   ...Object.keys(artwork),
@@ -45,6 +46,7 @@ const brand = `<a class="wordmark" href="/" aria-label="Kutello home">${logo}</a
 const path = id => `/services/${id}/`;
 const nav = `<a href="/about/" data-nav="about">About</a>
     <a href="/services/" data-nav="services">Services</a>
+    <a href="/portfolio/" data-nav="portfolio">Portfolio</a>
     <a href="/pricing/" data-nav="pricing">Pricing</a>
     <a href="/contact/" data-nav="contact">Contact</a>`;
 const header = `<header class="masthead">
@@ -58,7 +60,7 @@ const menu = `<dialog class="site-menu" id="site-menu" aria-labelledby="menu-tit
     <div class="menu-intro"><p class="eyebrow">Kutello</p><h2 id="menu-title">Our<br>services.</h2>${link('/services/', 'Explore our services')}</div>
     <nav class="menu-worlds" aria-label="Services and agency">
       ${disciplines.map((d,i) => `<a class="menu-world" href="/services/#${d.id}"><span class="menu-number">${number(i)}</span><span>${escape(d.name)}</span>${thumbnail(d.image)}${icon()}</a>`).join('\n      ')}
-      <div class="menu-small"><a href="/">Home</a><a href="/about/">About</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a></div>
+      <div class="menu-small"><a href="/">Home</a><a href="/about/">About</a><a href="/portfolio/">Portfolio</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a></div>
     </nav>
   </div>
 </dialog>`;
@@ -86,10 +88,10 @@ function footer(contact) {
   </footer>`;
 }
 
-async function page(route, kind, title, description, body, scene = 0) {
+async function page(route, kind, title, description, body, scene = 0, extras = {}) {
   const directory = '.' + route;
   await mkdir(directory, {recursive:true});
-  const attributes = `data-page="${kind}" data-world="${scene}" data-site="kutello"`;
+  const attributes = `data-page="${kind}" data-world="${scene}" data-site="kutello"${extras.bodyAttrs ? ' ' + extras.bodyAttrs : ''}`;
   const background = asset(scenes[scene]);
   await writeFile(directory+'index.html', `<!doctype html>
 <html lang="en-CA">
@@ -104,6 +106,7 @@ async function page(route, kind, title, description, body, scene = 0) {
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kutello">
   <meta property="og:locale" content="en_CA">
+${extras.noindex ? '  <meta name="robots" content="noindex, nofollow">' : ''}
   <link rel="icon" type="image/svg+xml" href="/assets/kutello.svg">
   <link rel="preload" as="image" href="${background}" media="not all and ${portraitMedia}" fetchpriority="high">
   <link rel="preload" as="image" href="${portrait(scenes[scene])}" media="${portraitMedia}" fetchpriority="high">
@@ -112,6 +115,7 @@ async function page(route, kind, title, description, body, scene = 0) {
   <link rel="stylesheet" href="${agencyCSS}">
   <script src="/vendor/lucide.min.js" defer></script>
   <script type="module" src="${appJS}"></script>
+${extras.head || ''}
 </head>
 <body ${attributes}>
 <a class="skip-link" href="#page-content">Skip to content</a>
@@ -215,6 +219,91 @@ const support = `<section class="agency-section paper" id="engagements">
   </div>
 </section>`;
 
+const marks = await Promise.all(clients.map(async ([slug,name]) =>
+  `<li data-client="${slug}"><img src="${await revision('assets/clients/'+slug+'.webp')}" alt="${escape(name)}"></li>`
+));
+const clientBand = `<section id="clients" class="client-band" aria-label="Clients">
+  <div class="band-heading">
+    <h2 class="eyebrow">Clients we’ve worked with</h2>
+    <button type="button" class="logo-toggle" aria-label="Pause scrolling logos" aria-pressed="false">
+      ${icon('pause')}${icon('play')}
+    </button>
+  </div>
+  <div class="logo-window">
+    <div class="logo-track">
+      <ul>${marks.join('')}</ul>
+      <ul aria-hidden="true">${marks.join('')}</ul>
+    </div>
+  </div>
+</section>`;
+
+const projectURL = p => '/portfolio/'+p.slug+'/';
+const workAssets = new Map(await Promise.all(projects.flatMap(p=>[p.slug,p.detail]).map(async name =>
+  [name, await revision('assets/portfolio/'+name+'.webp')]
+)));
+const cover = (p, hero = false) => `<div class="work-art art-${p.slug}">
+  <img src="${workAssets.get(p.slug)}" alt="${hero ? p.cover : ''}" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'}>
+</div>`;
+function workGrid(preview = false) {
+  const tag = preview ? 'h3' : 'h2';
+  return `<div class="work-grid">${projects.map((p,i)=>`
+    <a class="work-card reveal" href="${projectURL(p)}">
+      ${cover(p)}
+      <p class="eyebrow">${number(i)} / ${p.sector}</p>
+      <${tag}>${p.name} ${icon()}</${tag}>
+      <p>${preview ? p.scope : p.summary}</p>${preview ? '' : '\n      <span class="work-read">Read case study</span>'}
+    </a>`).join('')}
+  </div>`;
+}
+
+const selectedWork = `<section id="portfolio" class="agency-section paper ruled">
+  <div class="work-heading section-lead">
+    <div><p class="eyebrow">Portfolio</p><h2 class="display reveal">Selected work.</h2></div>
+    ${link('/portfolio/', 'View portfolio')}
+  </div>
+  ${workGrid(true)}
+</section>`;
+
+await page('/portfolio/', 'portfolio', 'Portfolio and Case Studies',
+  'Explore Kutello’s custom Shopify development for NVGTN and website builds for Glass Warehouse and Bench Brewing Company.',
+  `${heading('Portfolio','Selected work.', 'Three projects, from custom Shopify sections for a new collection to full websites for a glass supplier and a craft brewery.', link('/contact/','Discuss a project'))}
+  <section class="paper portfolio-index" aria-label="Case studies">${workGrid()}</section>
+  ${clientBand}`);
+
+for (const [i,p] of projects.entries()) {
+  const next = projects[(i+1) % projects.length];
+  await page(projectURL(p), 'portfolio', p.name + ' Case Study', p.summary,
+    `<article class="case-study paper">
+      ${heading(link('/portfolio/', 'Portfolio', 'icon-link', 'arrow-left')+' / '+number(i), p.name, p.summary,
+        link(p.url,'Visit website'))}
+      ${cover(p,true)}
+      <section class="paired agency-section">
+        <div><p class="eyebrow">${p.sector}</p><h2 class="display reveal">${p.headline}</h2></div>
+        <div class="copy">
+          <p>${p.context}</p>
+          <h3>${p.scope}</h3><p>${p.build}</p>
+        </div>
+      </section>
+      <section class="case-focus paired agency-section">
+        <figure>
+          <div class="case-detail detail-${p.slug}"><img src="${workAssets.get(p.detail)}" alt="${p.detailAlt}" loading="lazy"></div>
+          <figcaption>${p.caption} · ${p.name}</figcaption>
+        </figure>
+        <div class="copy">
+          <p class="eyebrow">From the website</p>
+          <h2 class="display reveal">${p.feature}</h2>
+          <p>${p.observation}</p>
+          <blockquote cite="${p.source}">“${p.quote}”</blockquote>
+          ${link(p.source, p.name, 'icon-link')}
+        </div>
+      </section>
+      <nav class="work-next" aria-label="Portfolio navigation">
+        ${link('/portfolio/', 'All work', 'icon-link', 'arrow-left')}
+        <a href="${projectURL(next)}"><span class="eyebrow">Next case study</span><span>${next.name} ${icon('arrow-right')}</span></a>
+      </nav>
+    </article>`);
+}
+
 await page('/', 'home', 'Creative, Marketing & Technology Agency',
   'Kutello brings strategy, design, development and marketing together for businesses launching a website, growing an online store or improving how they work.',
   `${hero()}
@@ -228,6 +317,7 @@ await page('/', 'home', 'Creative, Marketing & Technology Agency',
     </div>
   </div>
 </section>
+${clientBand}
 <section class="agency-section paper" id="services">
   <div class="paired section-lead">
     <div><p class="eyebrow">Our services</p><h2 class="display reveal">Connected expertise.</h2></div>
@@ -243,6 +333,7 @@ await page('/', 'home', 'Creative, Marketing & Technology Agency',
     </a>`).join('')}
   </div>
 </section>
+${selectedWork}
 ${processSection()}
 <section class="agency-section paired feature" id="partnership">
   ${image('span',artwork.span)}
@@ -265,7 +356,7 @@ await page('/about/', 'about', 'About Kutello and Our Approach',
   'Explore Kutello’s approach to design, development, marketing and technology. See how we define a project, work with your team and plan support after delivery.',
   `${heading('About Kutello', 'A thoughtful approach to digital work.', 'Kutello is a creative and technology agency. We bring design, development and marketing together to help businesses reach customers and make their work easier to manage.', scroll('process','Our process'))}
   <section class="agency-section paired feature" id="the-idea">
-    ${image('portal',artwork.portal)}
+    ${image('span',artwork.span)}
     <div class="copy">
       <p class="eyebrow">Our philosophy</p><h2 class="display reveal">Clarity informs everything we do.</h2>
       <p>A request for a new website often starts with a more specific problem. Customers may struggle to compare products, or your team may spend hours updating a single page.</p>
@@ -417,3 +508,56 @@ await page('/contact/', 'contact', 'Contact Kutello',
       <p class="full" role="status"></p>
     </form>
   </section>`, 2);
+
+const cmsThemes = [
+  {id: 'afterimage', name: 'Afterimage', summary: 'A cinematic homepage for image-led brands and studios.'},
+  {id: 'deadset', name: 'Deadset', summary: 'A bold homepage for a strength club and performance brand.'},
+  {id: 'offset', name: 'Offset', summary: 'A precise homepage for an architecture practice.'},
+  {id: 'alder', name: 'Alder House', summary: 'A calm homepage for a lakeside inn and hospitality stay.'},
+  {id: 'rivet', name: 'Rivet', summary: 'An industrial homepage for a steel fabrication workshop.'},
+  {id: 'florelle', name: 'Florelle', summary: 'A soft homepage for a floral studio and event work.'},
+];
+
+await page('/themes/', 'themes', 'CMS Theme Library',
+  'Private Kutello CMS theme library. Password required.',
+  `${heading('CMS themes', 'Six homepage<br>designs.', 'A private collection of starter homepage templates. Open a design to preview it. Use Back to return here.', '')}
+  <section class="agency-section paper ruled" id="themes-gate">
+    <div class="paired themes-auth">
+      <div>
+        <p class="eyebrow">Private library</p>
+        <h2 class="display">Enter the password<br>to continue.</h2>
+      </div>
+      <form id="themes-auth" class="themes-auth-form" autocomplete="current-password">
+        <label>Password
+          <input name="password" type="password" required maxlength="120" autocomplete="current-password">
+        </label>
+        <button type="submit" class="line-link">Unlock library ${icon()}</button>
+        <p id="themes-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <section class="agency-section paper ruled" id="themes-library" hidden>
+    <div class="paired section-lead">
+      <div>
+        <p class="eyebrow">Theme library / 01–06</p>
+        <h2 class="display reveal">Choose a design.</h2>
+      </div>
+      <div class="copy">
+        <p>These templates are unchanged starter files for review. Open one in this tab, then use Back to return to the library.</p>
+        <button type="button" class="text-button" id="themes-lock">Lock library ${icon('lock')}</button>
+      </div>
+    </div>
+    <div class="themes-grid">
+      ${cmsThemes.map((theme, index) => `
+      <a class="theme-card reveal" href="/themes/files/${theme.id}.html">
+        <div class="theme-image"><img src="/themes/thumbs/${theme.id}.webp" alt="" width="960" height="640" loading="lazy"></div>
+        <div class="theme-meta"><span>${number(index)}</span><span>Homepage template</span></div>
+        <h3>${escape(theme.name)}</h3>
+        <p>${escape(theme.summary)}</p>
+      </a>`).join('')}
+    </div>
+  </section>`, 2, {
+    noindex: true,
+    bodyAttrs: 'data-themes-unlocked="false"',
+    head: '<script type="module" src="/themes/gate.js"></script>',
+  });

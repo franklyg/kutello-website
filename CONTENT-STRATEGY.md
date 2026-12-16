@@ -16,24 +16,25 @@ The starting project was OTHERWHERE, an interactive atlas. It had ten static pag
 
 | Page or route | Purpose and editorial decision | Existing pattern |
 | --- | --- | --- |
-| `/` | Lead with “Digital experiences built with intent.” Introduce the agency and its audience, four disciplines, five steps, shared responsibilities and three ways to work together. Close with an invitation to get in touch. | Three scenes, short pinned introduction, two-by-two service grid, numbered process, bridge feature, three engagement columns and shared footer |
+| `/` | Lead with “Digital experiences built with intent.” Introduce the agency and its audience, four disciplines, five steps, shared responsibilities and three ways to work together. Close with an invitation to get in touch. | Three scenes, short pinned introduction, client logo marquee, two-by-two service grid, three case studies, numbered process, studio photograph, three engagement columns and shared footer |
 | `/about/` | Show how a business problem informs the work. Explain the decisions at each stage and what collaboration looks like. | Paired introduction, image and text, detailed process, collaboration and a separate interactive study |
 | `/services/` | Help readers choose a discipline and service. The homepage, menu and footer link to the same four sections. | Four consistent rows pairing an image and explanation with links to individual services |
 | `/services/<service>/` | Identify the service by name, then cover the client’s need, our approach, deliverables, options, rates and contact path. | Shared introduction, wide image, sticky contact link, ruled sections and expandable package comparisons |
+| `/portfolio/` and `/portfolio/<client>/` | Introduce three projects and the scope of Kutello’s work for each business. | Three-column grid, client images, website features, source links and next project navigation |
 | `/pricing/` | Compare seven package categories and nine separate rates. Explain project payments, monthly commitments and third-party costs. | Direct links to packages and individual rates, responsive tables and billing terms |
 | `/contact/` | Offer direct email and an optional project brief. | Visible email address, labelled fields in pairs on larger screens, single column on phones and a draft button |
 | `/otherwhere/` and `/otherwhere/about/` | Preserve the original homepage and project explanation separately from agency messaging. | Original atlas identity, navigation, interactions and assets |
 | `/worlds/` and `/field-notes/` | Keep both original indexes and their six detail pages at their existing URLs. The menu and footer link back to Kutello. | Atlas preview, three interactive journeys, journal and three articles |
 
-The atlas is presented as an interactive study. It carries no claim of a client relationship or commercial result. No portfolio, testimonials, awards or FAQ were added. Existing pages already answer the supported questions about scope and pricing.
+The atlas is presented as an interactive study. It carries no claim of a client relationship or commercial result. The portfolio is separate. Use the client-approved scope and keep quotations from client websites clearly attributed. Existing pages already answer the supported questions about scope and pricing.
 
 ### Design boundaries
 
 Keep the original Arial and Helvetica stack, ink and paper colours, responsive gutter, scroll reveals, page transitions and reduced-motion behaviour. Use the same supplied SVG in the header, menu and footer. The footer links to the agency pages and each of the four disciplines. The original OTHERWHERE mark remains in the atlas.
 
-The agency layout in [agency.css](agency.css) aligns headings, body copy and imagery to a shared pair of columns. The four service images use the same 16:9 crop and line up in rows. On phones they stack in reading order. The three engagement options use short text with aligned links. Playback controls sit in the fixed header to keep links and form fields clear.
+The agency layout in [agency.css](agency.css) aligns headings, body copy and imagery to a shared pair of columns. The four service images use the same 16:9 crop and line up in rows. On phones they stack in reading order. The three engagement options use short text with aligned links. The homepage photos crossfade, with a still version for reduced motion.
 
-Kutello uses [eight original brutalist scenes](IMAGE-DIRECTION.md) in place of the atlas landscapes. Three serve as animated backgrounds and still-image fallbacks. Four represent the disciplines. A bridge illustrates collaboration. The eight service pages each have a distinct cover. Use deep charcoal (#18292F), slate blue (#315D70) and mist grey (#E8EFF0) for the imagery. Keep the interface colours unchanged. Otherwhere continues to use its three original landscapes.
+Kutello uses [eight generated agency scenes](IMAGE-DIRECTION.md) to show a storefront in progress, a mobile campaign, identity proofs, responsive layouts, advertising, video production, automation and an empty studio. The scenes contain no people. The example projects are fictional. Keep them separate from any verified client work or team profiles. The eight service pages each have a distinct cover. Use deep charcoal (#18292F), slate blue (#315D70) and mist grey (#E8EFF0) for the imagery. Keep the interface colours unchanged. Otherwhere continues to use its three original landscapes.
 
 ## Service architecture
 
@@ -104,7 +105,7 @@ The starting rate for a brand hero video includes pre-production and one filming
 
 ## Maintenance and review
 
-Edit the shared catalogue in `scripts/catalogue.js`, agency sections and page templates in `scripts/build.js` and shared playback markup in `scripts/controls.html`. Run `npm run build` to regenerate the 13 agency HTML files after editing the templates, styles or app script. The build adds a content hash to the URLs of the agency images, stylesheets and app script so returning visitors get the current files. Run `npm run build:static` to refresh the static export in `public/`. The ten atlas pages remain static and editable individually. Use `npm test` to check the generated pages and `npm run preview` for visual review. The project has no separate lint or type-check command.
+Edit portfolio entries in `scripts/portfolio.js`, the shared catalogue in `scripts/catalogue.js`, agency sections and page templates in `scripts/build.js` and shared playback markup in `scripts/controls.html`. Run `npm run build` to regenerate the public agency pages after editing the templates, styles or app script. The build adds a content hash to the URLs of the agency images, stylesheets and app script so returning visitors get the current files. Run `npm run build:static` to refresh the static export in `public/`. The ten atlas pages remain static and editable individually. Use `npm test` to check the generated pages and `npm run preview` for visual review. The project has no separate lint or type-check command.
 
 Keep one meaningful H1, unique titles and descriptions, accurate Open Graph text, concise alternative text for meaningful images and descriptive in-page links. There was no existing structured data. Review the menu, keyboard focus, reduced motion, pricing on narrow screens and the draft recipient after changes.
 

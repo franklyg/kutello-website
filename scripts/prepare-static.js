@@ -13,7 +13,9 @@ const entries = [
   'about',
   'contact',
   'pricing',
+  'portfolio',
   'services',
+  'themes',
   'otherwhere',
   'worlds',
   'field-notes',
@@ -25,6 +27,7 @@ const entries = [
   'agency.css',
   'app.js',
   'gpu.js',
+  'robots.txt',
 ];
 
 for (const entry of entries) {

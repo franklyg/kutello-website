@@ -5,9 +5,13 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
+    "dev": "node server.js",
     "preview": "node server.js",
     "build": "node scripts/build.js",
     "build:static": "node scripts/prepare-static.js",
     "test": "node --test"
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.13.0"
   }
 }

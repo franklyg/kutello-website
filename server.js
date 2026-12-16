@@ -64,8 +64,23 @@ async function resolveFile(urlPath) {
   }
 }
 
+const THEMES_COOKIE = 'kutello_themes';
+const THEMES_TOKEN = '7b89b41887e963b87013f48526f953823cc6cd1206eaae741ed823a766f3d86f';
+
+function hasThemesAccess(req) {
+  const cookie = req.headers.cookie || '';
+  return cookie.split(';').some(part => part.trim() === `${THEMES_COOKIE}=${THEMES_TOKEN}`);
+}
+
 const server = http.createServer(async (req, res) => {
   const urlPath = req.url === '/' ? '/index.html' : req.url;
+  const pathname = decodeURIComponent(urlPath.split('?')[0]);
+
+  if (pathname.startsWith('/themes/files/') && !hasThemesAccess(req)) {
+    res.writeHead(302, { Location: '/themes/' });
+    res.end();
+    return;
+  }
 
   try {
     const filePath = await resolveFile(urlPath);
@@ -81,7 +96,8 @@ const server = http.createServer(async (req, res) => {
 
     res.writeHead(200, {
       'Content-Type': type,
-      'Cache-Control': 'no-cache',
+      'Cache-Control': pathname.startsWith('/themes/') ? 'no-store' : 'no-cache',
+      ...(pathname.startsWith('/themes/') ? { 'X-Robots-Tag': 'noindex, nofollow' } : {}),
     });
     res.end(data);
   } catch (err) {

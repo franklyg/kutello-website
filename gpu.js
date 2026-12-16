@@ -4,6 +4,7 @@ export const LANDSCAPE_FRAGMENT = `precision highp float;
 varying vec2 v_uv;
 uniform sampler2D u_from;uniform sampler2D u_to;
 uniform float u_imageRatio;
+uniform bool u_studio;
 uniform vec2 u_resolution;uniform vec2 u_pointer;
 uniform float u_time;uniform float u_progress;uniform float u_motion;uniform float u_scroll;uniform float u_world;uniform float u_speed;uniform float u_atlas;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -12,11 +13,17 @@ vec2 cover(vec2 uv){
   float screen=u_resolution.x/u_resolution.y;
   vec2 scale=min(vec2(screen/u_imageRatio,u_imageRatio/screen),vec2(1.));
   vec2 focus=u_imageRatio<1. ? vec2(.8,.25) : vec2(screen<.9?.64:.56,.5);
+  if(u_studio && u_imageRatio>=1.)focus.x=.45;
   return (uv-.5)*scale*.966+.5+(1.-scale)*(focus-.5);
 }
 vec2 atmosphere(vec2 uv){
   float travel=u_scroll*u_motion;
   vec2 direction=(u_pointer-.5)*vec2(.012,.008)*u_motion;
+  // Preserve straight edges on photographed screens and print proofs.
+  if(u_studio){
+    vec2 focus=u_imageRatio<1. ? vec2(.52,.36) : vec2(.72,.52);
+    return focus+(uv-focus)/(1.+travel*.08)+direction;
+  }
   vec2 centered=uv-vec2(.68,.52);
   uv=vec2(.68,.52)+centered/(1.+travel*.32);
   if(u_world<.5){
@@ -43,6 +50,11 @@ void main(){
   if(u_atlas>.5){uv.x=(uv.x-.46)/.54;uv.x=uv.x*.7+.35;}
   uv=atmosphere(uv);
   float p=u_progress;float envelope=sin(p*3.14159265);
+  if(u_studio){
+    vec2 sampleUV=cover(uv);
+    gl_FragColor=mix(texture2D(u_from,sampleUV),texture2D(u_to,sampleUV),p);
+    return;
+  }
   float n=noise(uv*vec2(5.,3.)+vec2(u_time*.04,0.));
   vec2 warp=vec2((n-.5)*.22,(n-.5)*.06)*envelope;
   float blend=smoothstep(0.,1.,p+(n-.5)*envelope*.7);
@@ -126,9 +138,10 @@ function texture(gl,image){
 function context(canvas){const gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'});if(!gl)throw new Error('WebGL unavailable');return gl;}
 
 export class LandscapeRenderer{
-  constructor(canvas,images,state){
+  constructor(canvas,images,state,{studio=false}={}){
     this.canvas=canvas;this.state=state;this.gl=context(canvas);const gl=this.gl;
     Object.assign(this,createProgram(gl,LANDSCAPE_FRAGMENT));
+    gl.uniform1i(gl.getUniformLocation(this.program,'u_studio'),studio?1:0);
     gl.uniform1f(gl.getUniformLocation(this.program,'u_imageRatio'),images[0].naturalWidth/images[0].naturalHeight);
     this.textures=images.map(image=>texture(gl,image));
     this.u=Object.fromEntries(['from','to','resolution','pointer','time','progress','motion','scroll','world','speed','atlas'].map(x=>[x,gl.getUniformLocation(this.program,'u_'+x)]));

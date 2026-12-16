@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {disciplines, services, packages, rates} from '../scripts/catalogue.js';
+import {clients, projects} from '../scripts/portfolio.js';
 
 // The static export mirrors the same routes inside public/.
 const files = readdirSync('.', {recursive:true})
@@ -38,13 +39,17 @@ test('Internal links, fragments, assets and slide destinations resolve', () => {
       }
     }
   }
-  assert.deepEqual([...seen].sort(), [...pages.keys()].sort());
+  // /themes/ is a private, unlinked library page and should stay off the public graph.
+  assert.deepEqual(
+    [...seen].sort(),
+    [...pages.keys()].filter(route => !route.startsWith('/themes')).sort()
+  );
 });
 
-test('The homepage introduces the agency, disciplines, process, partnership and engagement options in order', () => {
+test('The homepage introduces the agency, clients, services and work before the process and engagement options', () => {
   const home = pages.get('/');
   const sections = [...home.matchAll(/<section\b[^>]* id="([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(sections, ['a-little-further', 'services', 'process', 'partnership', 'engagements']);
+  assert.deepEqual(sections, ['a-little-further', 'clients', 'services', 'portfolio', 'process', 'partnership', 'engagements']);
   const grid = home.split('class="discipline-grid"')[1].split('</section>')[0];
   assert.deepEqual([...grid.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
     disciplines.map(d => '/services/#' + d.id));
@@ -55,8 +60,33 @@ test('The homepage introduces the agency, disciplines, process, partnership and 
   }
 });
 
+test('Portfolio links, client logos and case study sequence are complete', () => {
+  assert.equal(clients.length,14);
+  assert.equal(new Set(clients.map(([slug])=>slug)).size,clients.length);
+  const routes = projects.map(p => '/portfolio/'+p.slug+'/');
+  assert.deepEqual(routes,['/portfolio/nvgtn/', '/portfolio/glass-warehouse/', '/portfolio/bench-brewing/']);
+  for (const route of ['/', '/portfolio/']) {
+    const html = pages.get(route);
+    assert.deepEqual([...html.matchAll(/class="work-card reveal" href="([^"]+)"/g)].map(m=>m[1]),routes);
+    const track = html.split('class="logo-track"')[1].split('</div>')[0];
+    const lists = [...track.matchAll(/<ul(.*?)>(.*?)<\/ul>/g)];
+    assert.equal(lists.length,2);
+    assert.equal(lists[0][2],lists[1][2]);
+    assert.match(lists[1][1],/aria-hidden="true"/);
+    assert.deepEqual([...lists[0][2].matchAll(/alt="([^"]+)"/g)].map(m=>m[1]),clients.map(c=>c[1]));
+    assert.match(html,/class="logo-toggle"/);
+  }
+  projects.forEach((p,i)=>{
+    const html = pages.get(routes[i]);
+    assert.ok(html.includes(p.scope));
+    assert.ok(html.includes('href="'+p.url+'"'));
+    assert.ok(html.includes('href="'+routes[(i+1)%routes.length]+'"'));
+    assert.equal((html.match(/src="\/assets\/portfolio\//g)||[]).length,2);
+  });
+});
+
 test('Every Kutello footer uses the supplied logo and links home', () => {
-  for (const route of ['/', '/services/', '/pricing/', '/about/', '/contact/', ...services.map(s => '/services/' + s.id + '/')]) {
+  for (const route of ['/', '/services/', '/pricing/', '/about/', '/contact/', '/portfolio/', ...projects.map(p=>'/portfolio/'+p.slug+'/'), ...services.map(s => '/services/' + s.id + '/')]) {
     const html = pages.get(route);
     const footer = html.match(/<footer\b[\s\S]+?<\/footer>/)?.[0];
     assert.ok(footer?.includes('href="/" class="footer-wordmark"'), route);

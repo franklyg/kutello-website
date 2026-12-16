@@ -1,4 +1,8 @@
-import {LandscapeRenderer,ObjectRenderer} from './gpu.js';
+// Keep menu/nav usable even if WebGL helpers fail to load (e.g. locked gpu.js).
+const {LandscapeRenderer, ObjectRenderer} = await import('./gpu.js?v=studio').catch(error => {
+  console.info('Landscape helpers unavailable:', error.message);
+  return {LandscapeRenderer: null, ObjectRenderer: null};
+});
 
 const worlds=[
   {name:'The Quiet Expanse',slug:'the-quiet-expanse',element:'SAND',category:'A STUDY IN STILLNESS',title:['Beyond','the familiar.'],description:"Some places don't exist.<br>Until you let your mind go there.",image:'/assets/expanse.webp',frequencies:[110,164.81,220,277.18],filter:330},
@@ -25,7 +29,7 @@ const pageCache=new Map();
 const menu=$('#site-menu');
 const curtain=$('#route-curtain');
 const agency = document.body.dataset.site === 'kutello';
-const agencyRoutes = /^\/(?:about\/|pricing\/|contact\/|services\/(?:[a-z-]+\/)?)?$/;
+const agencyRoutes = /^\/(?:about\/|pricing\/|contact\/|themes\/|(?:services|portfolio)\/(?:[a-z-]+\/)?)?$/;
 const projectRoutes=new Set(['/otherwhere/','/worlds/','/otherwhere/about/','/field-notes/','/field-notes/the-shape-of-silence/','/field-notes/a-study-in-weightlessness/','/field-notes/light-as-a-material/',...worlds.map((_,i)=>worldURL(i))]);
 const knownRoute = path => agency ? agencyRoutes.test(path) : projectRoutes.has(path);
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -48,7 +52,9 @@ function loadScenes(){
     images=loaded;
     renderer?.dispose();
     renderer=null;
-    try{renderer=new LandscapeRenderer($('#world-canvas'),loaded,state);}catch(error){console.info('Using still landscape fallback:',error.message);}
+    try{
+      if(LandscapeRenderer) renderer=new LandscapeRenderer($('#world-canvas'),loaded,state,{studio:agency});
+    }catch(error){console.info('Using still landscape fallback:',error.message);}
     setupObject();
   }).catch(()=>{
     if (imagePromise !== request) return;
@@ -59,11 +65,11 @@ function loadScenes(){
 loadScenes();
 portraitMedia?.addEventListener('change',loadScenes);
 
-$('#world-canvas').addEventListener('webglcontextlost',event=>{
+$('#world-canvas')?.addEventListener('webglcontextlost',event=>{
   event.preventDefault();renderer?.dispose();renderer=null;$('#world-canvas').classList.remove('is-ready');
 });
-$('#world-canvas').addEventListener('webglcontextrestored',()=>{
-  if(images){try{renderer=new LandscapeRenderer($('#world-canvas'),images,state);}catch{}}
+$('#world-canvas')?.addEventListener('webglcontextrestored',()=>{
+  if(images&&LandscapeRenderer){try{renderer=new LandscapeRenderer($('#world-canvas'),images,state,{studio:agency});}catch{}}
 });
 
 function setWorld(index,{home=false,instant=false}={}){
@@ -131,6 +137,7 @@ function setupObject(){
   if(!frame||sculpture)return;
   const canvas=$('.object-canvas',frame),index=Number(frame.dataset.object);
   if(!images){if(!images&&frame.dataset.waiting!=='true'){frame.dataset.waiting='true';imagePromise.catch(()=>showObjectFallback());}return;}
+  if(!ObjectRenderer){showObjectFallback();return;}
   try{
     sculpture=new ObjectRenderer(canvas,images[index],index,state);
     $('#object-light').addEventListener('input',event=>{
@@ -291,6 +298,13 @@ async function navigate(url,{pop=false}={}){
 }
 
 document.addEventListener('click',event=>{
+  const pause=event.target.closest('.logo-toggle');
+  if(pause){
+    const paused=pause.getAttribute('aria-pressed')!=='true';
+    pause.setAttribute('aria-pressed',String(paused));
+    pause.closest('.client-band').classList.toggle('is-paused',paused);
+    return;
+  }
   const select=event.target.closest('[data-select-world]');
   if(select){setWorld(Number(select.dataset.selectWorld),{home:true});return;}
   const arrow=event.target.closest('[data-direction]');if(arrow){setWorld(state.world+Number(arrow.dataset.direction),{home:true});return;}
@@ -341,14 +355,14 @@ function closeMenu(){
   menu.addEventListener('transitionend',finish);
   const fallback=setTimeout(finish,state.motion?900:50);
 }
-$('#menu-open').addEventListener('click',openMenu);
-$('#menu-close').addEventListener('click',closeMenu);
-menu.addEventListener('cancel',event=>{event.preventDefault();closeMenu();});
-menu.addEventListener('close',()=>{
+$('#menu-open')?.addEventListener('click',openMenu);
+$('#menu-close')?.addEventListener('click',closeMenu);
+menu?.addEventListener('cancel',event=>{event.preventDefault();closeMenu();});
+menu?.addEventListener('close',()=>{
   menu.classList.remove('is-open');
   menuClosing=false;
   document.body.style.overflow='';
-  if(!navigating)$('#menu-open').focus();
+  if(!navigating)$('#menu-open')?.focus();
 });
 
 function applyMotion(){

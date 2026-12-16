@@ -11,21 +11,23 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kutello">
   <meta property="og:locale" content="en_CA">
+
   <link rel="icon" type="image/svg+xml" href="/assets/kutello.svg">
-  <link rel="preload" as="image" href="/assets/agency/signal.webp?v=63927ac6f2" media="not all and (max-aspect-ratio: 1/1)" fetchpriority="high">
-  <link rel="preload" as="image" href="/assets/agency/portrait/signal.webp?v=a322ac071b" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/agency/signal.webp?v=936484e4ca" media="not all and (max-aspect-ratio: 1/1)" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/agency/portrait/signal.webp?v=c290d37d42" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/editorial.css?v=87b9e6f736">
-  <link rel="stylesheet" href="/agency.css?v=d9297d7a27">
+  <link rel="stylesheet" href="/agency.css?v=805bcc2dfc">
   <script src="/vendor/lucide.min.js" defer></script>
-  <script type="module" src="/app.js?v=06078dac1b"></script>
+  <script type="module" src="/app.js?v=fcd66207c0"></script>
+
 </head>
 <body data-page="home" data-world="0" data-site="kutello">
 <a class="skip-link" href="#page-content">Skip to content</a>
-<div class="landscape" id="landscape" data-scenes="/assets/agency/signal.webp?v=63927ac6f2 /assets/agency/relay.webp?v=9f4086b95e /assets/agency/sequence.webp?v=abdd1a80c5" aria-hidden="true">
+<div class="landscape" id="landscape" data-scenes="/assets/agency/signal.webp?v=936484e4ca /assets/agency/relay.webp?v=d44610e941 /assets/agency/sequence.webp?v=2179feec0e" aria-hidden="true">
   <picture>
-    <source media="(max-aspect-ratio: 1/1)" data-scenes="/assets/agency/portrait/signal.webp?v=a322ac071b /assets/agency/portrait/relay.webp?v=ee9b2147c9 /assets/agency/portrait/sequence.webp?v=2c6a425651" srcset="/assets/agency/portrait/signal.webp?v=a322ac071b">
-    <img id="fallback" src="/assets/agency/signal.webp?v=63927ac6f2" alt="" fetchpriority="high">
+    <source media="(max-aspect-ratio: 1/1)" data-scenes="/assets/agency/portrait/signal.webp?v=c290d37d42 /assets/agency/portrait/relay.webp?v=cb8216e88b /assets/agency/portrait/sequence.webp?v=dea07f9f6a" srcset="/assets/agency/portrait/signal.webp?v=c290d37d42">
+    <img id="fallback" src="/assets/agency/signal.webp?v=936484e4ca" alt="" fetchpriority="high">
   </picture>
   <canvas id="world-canvas"></canvas><div class="landscape-shade"></div>
 </div>
@@ -34,6 +36,7 @@
   <a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="584" height="159"></a>
   <nav class="header-nav" aria-label="Main navigation"><a href="/about/" data-nav="about">About</a>
     <a href="/services/" data-nav="services">Services</a>
+    <a href="/portfolio/" data-nav="portfolio">Portfolio</a>
     <a href="/pricing/" data-nav="pricing">Pricing</a>
     <a href="/contact/" data-nav="contact">Contact</a></nav>
   <button id="menu-open" class="menu-toggle" aria-haspopup="dialog" aria-label="Open navigation"><span></span><span></span></button>
@@ -54,17 +57,17 @@
     
       <button class="world-option is-active" data-select-world="0" aria-current="true"
         data-category="Creative. Digital. Technology." data-first="Digital experiences" data-last="built with intent." data-description="Kutello brings strategy, design, development and marketing together to help businesses grow online." data-href="/services/" data-cta="Explore our services">
-        <img src="/assets/agency/menu/signal.webp?v=f2904706ea" alt="" width="72" height="48">
+        <img src="/assets/agency/menu/signal.webp?v=c71d0a5b97" alt="" width="72" height="48">
         <span><span class="option-index">01 / AGENCY</span><span class="option-name">Who we are</span></span>
       </button>
       <button class="world-option" data-select-world="1" 
         data-category="Services &amp; pricing" data-first="Websites, stores" data-last="and campaigns." data-description="We build websites and online stores, then use email and paid media to bring customers back." data-href="/pricing/" data-cta="View service options">
-        <img src="/assets/agency/menu/relay.webp?v=daabf44729" alt="" width="72" height="48">
+        <img src="/assets/agency/menu/relay.webp?v=5633570e49" alt="" width="72" height="48">
         <span><span class="option-index">02 / SERVICES</span><span class="option-name">What we do</span></span>
       </button>
       <button class="world-option" data-select-world="2" 
         data-category="Working together" data-first="A clear plan" data-last="for every project." data-description="We agree on scope, timing and budget with you, then review the work together at each stage." data-href="/about/#process" data-cta="Explore our approach">
-        <img src="/assets/agency/menu/sequence.webp?v=1eded5b5c8" alt="" width="72" height="48">
+        <img src="/assets/agency/menu/sequence.webp?v=f2b54d462b" alt="" width="72" height="48">
         <span><span class="option-index">03 / APPROACH</span><span class="option-name">How we work</span></span>
       </button>
     </nav>
@@ -81,6 +84,20 @@
     </div>
   </div>
 </section>
+<section id="clients" class="client-band" aria-label="Clients">
+  <div class="band-heading">
+    <h2 class="eyebrow">Clients we’ve worked with</h2>
+    <button type="button" class="logo-toggle" aria-label="Pause scrolling logos" aria-pressed="false">
+      <i data-lucide="pause" aria-hidden="true"></i><i data-lucide="play" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="logo-window">
+    <div class="logo-track">
+      <ul><li data-client="nvgtn"><img src="/assets/clients/nvgtn.webp?v=581873c9d9" alt="NVGTN"></li><li data-client="glass-warehouse"><img src="/assets/clients/glass-warehouse.webp?v=075f1dc4ec" alt="Glass Warehouse"></li><li data-client="delaney-capital"><img src="/assets/clients/delaney-capital.webp?v=08348c10dc" alt="Delaney Capital Management"></li><li data-client="compass-diversified"><img src="/assets/clients/compass-diversified.webp?v=8740d3671f" alt="Compass Diversified"></li><li data-client="et-ochs"><img src="/assets/clients/et-ochs.webp?v=b9d97616a5" alt="Et Ochs"></li><li data-client="amur"><img src="/assets/clients/amur.webp?v=a8668aa084" alt="AMUR"></li><li data-client="dusty-deco"><img src="/assets/clients/dusty-deco.webp?v=4e4102dd9f" alt="Dusty Deco"></li><li data-client="bench-brewing"><img src="/assets/clients/bench-brewing.webp?v=caf6fa65da" alt="Bench Brewing Company"></li><li data-client="sleeman"><img src="/assets/clients/sleeman.webp?v=118b5827b2" alt="Sleeman Brewery"></li><li data-client="sneaky-dees"><img src="/assets/clients/sneaky-dees.webp?v=198c7ae249" alt="Sneaky Dee’s"></li><li data-client="emo-night-north"><img src="/assets/clients/emo-night-north.webp?v=af1a77d9e8" alt="Emo Night North"></li><li data-client="up-dance-party"><img src="/assets/clients/up-dance-party.webp?v=3f907b6906" alt="UP Dance Party Co."></li><li data-client="fab-restaurants"><img src="/assets/clients/fab-restaurants.webp?v=f1c5c012c0" alt="FAB Restaurant Concepts"></li><li data-client="norseman-construction"><img src="/assets/clients/norseman-construction.webp?v=8f40cbecf1" alt="Norseman Construction"></li></ul>
+      <ul aria-hidden="true"><li data-client="nvgtn"><img src="/assets/clients/nvgtn.webp?v=581873c9d9" alt="NVGTN"></li><li data-client="glass-warehouse"><img src="/assets/clients/glass-warehouse.webp?v=075f1dc4ec" alt="Glass Warehouse"></li><li data-client="delaney-capital"><img src="/assets/clients/delaney-capital.webp?v=08348c10dc" alt="Delaney Capital Management"></li><li data-client="compass-diversified"><img src="/assets/clients/compass-diversified.webp?v=8740d3671f" alt="Compass Diversified"></li><li data-client="et-ochs"><img src="/assets/clients/et-ochs.webp?v=b9d97616a5" alt="Et Ochs"></li><li data-client="amur"><img src="/assets/clients/amur.webp?v=a8668aa084" alt="AMUR"></li><li data-client="dusty-deco"><img src="/assets/clients/dusty-deco.webp?v=4e4102dd9f" alt="Dusty Deco"></li><li data-client="bench-brewing"><img src="/assets/clients/bench-brewing.webp?v=caf6fa65da" alt="Bench Brewing Company"></li><li data-client="sleeman"><img src="/assets/clients/sleeman.webp?v=118b5827b2" alt="Sleeman Brewery"></li><li data-client="sneaky-dees"><img src="/assets/clients/sneaky-dees.webp?v=198c7ae249" alt="Sneaky Dee’s"></li><li data-client="emo-night-north"><img src="/assets/clients/emo-night-north.webp?v=af1a77d9e8" alt="Emo Night North"></li><li data-client="up-dance-party"><img src="/assets/clients/up-dance-party.webp?v=3f907b6906" alt="UP Dance Party Co."></li><li data-client="fab-restaurants"><img src="/assets/clients/fab-restaurants.webp?v=f1c5c012c0" alt="FAB Restaurant Concepts"></li><li data-client="norseman-construction"><img src="/assets/clients/norseman-construction.webp?v=8f40cbecf1" alt="Norseman Construction"></li></ul>
+    </div>
+  </div>
+</section>
 <section class="agency-section paper" id="services">
   <div class="paired section-lead">
     <div><p class="eyebrow">Our services</p><h2 class="display reveal">Connected expertise.</h2></div>
@@ -90,24 +107,56 @@
   </div>
   <div class="discipline-grid">
     <a class="discipline reveal" href="/services/#digital">
-      <div class="discipline-art"><img src="/assets/agency/portal.webp?v=d630132dee" alt="" width="1536" height="1024" loading="lazy"></div>
+      <div class="discipline-art"><img src="/assets/agency/portal.webp?v=70a04de786" alt="" width="1536" height="1024" loading="lazy"></div>
       <div class="discipline-title"><span class="eyebrow">01</span><h3>Digital Experiences</h3><i data-lucide="arrow-up-right" aria-hidden="true"></i></div>
       <p>Web design, Shopify &amp; website management</p>
     </a>
     <a class="discipline reveal" href="/services/#marketing">
-      <div class="discipline-art"><img src="/assets/agency/broadcast.webp?v=3ddb6f9522" alt="" width="1536" height="1024" loading="lazy"></div>
+      <div class="discipline-art"><img src="/assets/agency/broadcast.webp?v=f4ab156d07" alt="" width="1536" height="1024" loading="lazy"></div>
       <div class="discipline-title"><span class="eyebrow">02</span><h3>Marketing &amp; Growth</h3><i data-lucide="arrow-up-right" aria-hidden="true"></i></div>
       <p>Email marketing &amp; paid media</p>
     </a>
     <a class="discipline reveal" href="/services/#creative">
-      <div class="discipline-art"><img src="/assets/agency/aperture.webp?v=15c37315f9" alt="" width="1536" height="1024" loading="lazy"></div>
+      <div class="discipline-art"><img src="/assets/agency/aperture.webp?v=4b521826cf" alt="" width="1536" height="1024" loading="lazy"></div>
       <div class="discipline-title"><span class="eyebrow">03</span><h3>Creative &amp; Content</h3><i data-lucide="arrow-up-right" aria-hidden="true"></i></div>
       <p>Design, campaign creative &amp; video production</p>
     </a>
     <a class="discipline reveal" href="/services/#technology">
-      <div class="discipline-art"><img src="/assets/agency/conduit.webp?v=8150647f52" alt="" width="1536" height="1024" loading="lazy"></div>
+      <div class="discipline-art"><img src="/assets/agency/conduit.webp?v=639fa78383" alt="" width="1536" height="1024" loading="lazy"></div>
       <div class="discipline-title"><span class="eyebrow">04</span><h3>Technology &amp; Automation</h3><i data-lucide="arrow-up-right" aria-hidden="true"></i></div>
       <p>AI, workflow automation &amp; integrations</p>
+    </a>
+  </div>
+</section>
+<section id="portfolio" class="agency-section paper ruled">
+  <div class="work-heading section-lead">
+    <div><p class="eyebrow">Portfolio</p><h2 class="display reveal">Selected work.</h2></div>
+    <a class="line-link" href="/portfolio/">View portfolio <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+  </div>
+  <div class="work-grid">
+    <a class="work-card reveal" href="/portfolio/nvgtn/">
+      <div class="work-art art-nvgtn">
+  <img src="/assets/portfolio/nvgtn.webp?v=46731c97c2" alt="" loading="lazy">
+</div>
+      <p class="eyebrow">01 / Activewear</p>
+      <h3>NVGTN <i data-lucide="arrow-up-right" aria-hidden="true"></i></h3>
+      <p>Custom Shopify sections and maintenance</p>
+    </a>
+    <a class="work-card reveal" href="/portfolio/glass-warehouse/">
+      <div class="work-art art-glass-warehouse">
+  <img src="/assets/portfolio/glass-warehouse.webp?v=e366ad7077" alt="" loading="lazy">
+</div>
+      <p class="eyebrow">02 / Architectural glass</p>
+      <h3>Glass Warehouse <i data-lucide="arrow-up-right" aria-hidden="true"></i></h3>
+      <p>Full custom website build</p>
+    </a>
+    <a class="work-card reveal" href="/portfolio/bench-brewing/">
+      <div class="work-art art-bench-brewing">
+  <img src="/assets/portfolio/bench-brewing.webp?v=8db9e46fd4" alt="" loading="lazy">
+</div>
+      <p class="eyebrow">03 / Craft brewing</p>
+      <h3>Bench Brewing <i data-lucide="arrow-up-right" aria-hidden="true"></i></h3>
+      <p>Full website build</p>
     </a>
   </div>
 </section>
@@ -139,7 +188,7 @@
     </ol>
   </section>
 <section class="agency-section paired feature" id="partnership">
-  <img src="/assets/agency/span.webp?v=03cfb9a3cf" alt="A narrow bridge linking two cliffs above a winding river" width="1536" height="1024" loading="lazy">
+  <img src="/assets/agency/span.webp?v=806da28e6f" alt="A studio wall with website layouts pinned above a worktable" width="1536" height="1024" loading="lazy">
   <div class="copy">
     <p class="eyebrow">Why Kutello</p><h2 class="display reveal">Good work begins with a good partnership.</h2>
     <p>We agree on who’s responsible for each decision and when you’ll see the work. If priorities change, we explain the effect on timing and cost before we adjust the plan.</p>
@@ -177,6 +226,7 @@
       <div class="footer-links">
         <nav aria-label="Agency"><p class="eyebrow">Agency</p><a href="/about/" data-nav="about">About</a>
     <a href="/services/" data-nav="services">Services</a>
+    <a href="/portfolio/" data-nav="portfolio">Portfolio</a>
     <a href="/pricing/" data-nav="pricing">Pricing</a>
     <a href="/contact/" data-nav="contact">Contact</a></nav>
         <nav aria-label="Service disciplines"><p class="eyebrow">Services</p>
@@ -205,11 +255,11 @@
   <div class="menu-body">
     <div class="menu-intro"><p class="eyebrow">Kutello</p><h2 id="menu-title">Our<br>services.</h2><a class="line-link" href="/services/">Explore our services <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
     <nav class="menu-worlds" aria-label="Services and agency">
-      <a class="menu-world" href="/services/#digital"><span class="menu-number">01</span><span>Digital Experiences</span><img src="/assets/agency/menu/portal.webp?v=54f39bd186" alt="" width="216" height="144" loading="lazy"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-      <a class="menu-world" href="/services/#marketing"><span class="menu-number">02</span><span>Marketing &amp; Growth</span><img src="/assets/agency/menu/broadcast.webp?v=864aa968da" alt="" width="216" height="144" loading="lazy"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-      <a class="menu-world" href="/services/#creative"><span class="menu-number">03</span><span>Creative &amp; Content</span><img src="/assets/agency/menu/aperture.webp?v=31f99ec726" alt="" width="216" height="144" loading="lazy"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-      <a class="menu-world" href="/services/#technology"><span class="menu-number">04</span><span>Technology &amp; Automation</span><img src="/assets/agency/menu/conduit.webp?v=ed5d2e710c" alt="" width="216" height="144" loading="lazy"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-      <div class="menu-small"><a href="/">Home</a><a href="/about/">About</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a></div>
+      <a class="menu-world" href="/services/#digital"><span class="menu-number">01</span><span>Digital Experiences</span><img src="/assets/agency/menu/portal.webp?v=9fe9e6307b" alt="" width="216" height="144" loading="lazy"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <a class="menu-world" href="/services/#marketing"><span class="menu-number">02</span><span>Marketing &amp; Growth</span><img src="/assets/agency/menu/broadcast.webp?v=6d74710424" alt="" width="216" height="144" loading="lazy"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <a class="menu-world" href="/services/#creative"><span class="menu-number">03</span><span>Creative &amp; Content</span><img src="/assets/agency/menu/aperture.webp?v=2bc91817f9" alt="" width="216" height="144" loading="lazy"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <a class="menu-world" href="/services/#technology"><span class="menu-number">04</span><span>Technology &amp; Automation</span><img src="/assets/agency/menu/conduit.webp?v=3742a61afe" alt="" width="216" height="144" loading="lazy"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <div class="menu-small"><a href="/">Home</a><a href="/about/">About</a><a href="/portfolio/">Portfolio</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a></div>
     </nav>
   </div>
 </dialog>

@@ -1,0 +1,77 @@
+// Scope is supplied by Kutello. Brand lines and visual credits are in IMAGE-DIRECTION.md.
+export const clients = [
+  ['nvgtn', 'NVGTN'],
+  ['glass-warehouse', 'Glass Warehouse'],
+  ['delaney-capital', 'Delaney Capital Management'],
+  ['compass-diversified', 'Compass Diversified'],
+  ['et-ochs', 'Et Ochs'],
+  ['amur', 'AMUR'],
+  ['dusty-deco', 'Dusty Deco'],
+  ['bench-brewing', 'Bench Brewing Company'],
+  ['sleeman', 'Sleeman Brewery'],
+  ['sneaky-dees', 'Sneaky Dee’s'],
+  ['emo-night-north', 'Emo Night North'],
+  ['up-dance-party', 'UP Dance Party Co.'],
+  ['fab-restaurants', 'FAB Restaurant Concepts'],
+  ['norseman-construction', 'Norseman Construction']
+];
+
+export const projects = [
+  {
+    slug: 'nvgtn',
+    name: 'NVGTN',
+    sector: 'Activewear',
+    scope: 'Custom Shopify sections and maintenance',
+    summary: 'We developed custom sections for NVGTN’s Shopify store and maintained the storefront between collection launches.',
+    cover: 'Black NVGTN digital gift card',
+    detail: 'launch',
+    detailAlt: 'NVGTN’s holiday launch page with a countdown and email sign-up',
+    caption: 'Holiday launch page',
+    headline: 'A storefront built around launch day.',
+    context: 'For NVGTN, the shopping experience starts before a collection goes on sale. Between releases, the activewear brand gives shoppers a time to come back and a way to hear about the next drop.',
+    build: 'We built custom Shopify sections so the team could change individual parts of the storefront as collections changed. Our work also included ongoing development and maintenance of the existing store.',
+    feature: 'Before the store opens',
+    observation: 'The holiday launch page puts the countdown directly beneath the wordmark. The release time and email sign-up sit together, with shipping information close by for international shoppers.',
+    quote: 'Discover your potential',
+    source: 'https://nvgtn.com/pages/about-us',
+    url: 'https://nvgtn.com/'
+  },
+  {
+    slug: 'glass-warehouse',
+    name: 'Glass Warehouse',
+    sector: 'Architectural glass',
+    scope: 'Full custom website build',
+    summary: 'We built a custom website for Glass Warehouse, connecting room photography with the details customers need to specify glass and hardware.',
+    cover: 'A Glass Warehouse fluted shower panel in a stone bathroom',
+    detail: 'hardware',
+    detailAlt: 'Close view of the metal roller and rail on a sliding glass door',
+    caption: 'Sliding door hardware',
+    headline: 'From a finished room to a specific fitting.',
+    context: 'A customer might start with a picture of a bathroom or arrive knowing the exact type of enclosure they need. The Glass Warehouse catalogue has to make sense from both starting points.',
+    build: 'We built the full custom website around the product range. Room photography gives each collection a sense of scale, while separate paths for enclosures, railings and mirrors let customers go straight to a product family.',
+    feature: 'Choosing the right components',
+    observation: 'A shower door is only part of the order. The site connects the collection to the Shower Designer, where customers can work through panel and hardware choices and assemble a list of materials for their space.',
+    quote: 'Designing the View',
+    source: 'https://glasswarehouse.us/',
+    url: 'https://glasswarehouse.us/'
+  },
+  {
+    slug: 'bench-brewing',
+    name: 'Bench Brewing',
+    sector: 'Craft brewing',
+    scope: 'Full website build',
+    summary: 'We built the full website for Bench Brewing Company, bringing its beer range, taproom and events together online.',
+    cover: 'Five cans from Bench Brewing Company’s signature beer range',
+    detail: 'brewery',
+    detailAlt: 'The illuminated Bench Brewing Company sign outside the brewery at dusk',
+    caption: 'Beamsville, Ontario',
+    headline: 'A place to find a beer and plan a visit.',
+    context: 'Bench Brewing is both a brewery and a destination in Niagara. Someone who knows the label might want to order a favourite beer. A first-time visitor might be looking for the taproom menu or an upcoming event.',
+    build: 'We built the website to accommodate both kinds of visit. The product range leads into the online shop, while the taproom and events pages give visitors a separate place to plan their time at the brewery.',
+    feature: 'The story behind a name',
+    observation: 'Short Hills takes its name from the steep hills of the Twenty Valley. On the site, that local detail sits beside tasting notes, alcohol content and bitterness, giving shoppers a way to compare it with the rest of the range.',
+    quote: 'Every drop counts',
+    source: 'https://www.benchbrewing.com/',
+    url: 'https://www.benchbrewing.com/'
+  }
+];
