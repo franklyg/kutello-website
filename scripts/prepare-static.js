@@ -25,7 +25,6 @@ const entries = [
   'agency.css',
   'app.js',
   'gpu.js',
-  'audio.js',
 ];
 
 for (const entry of entries) {

@@ -10,7 +10,6 @@ const revision = async file => {
 const [editorialCSS, agencyCSS, appJS] = await Promise.all(
   ['editorial.css', 'agency.css', 'app.js'].map(revision)
 );
-const playback = await readFile(new URL('./controls.html', import.meta.url), 'utf8');
 const icon = (name = 'arrow-up-right') => `<i data-lucide="${name}" aria-hidden="true"></i>`;
 const link = (href, label, cls = 'line-link', arrow) =>
   `<a class="${cls}" href="${href}">${label} ${icon(arrow)}</a>`;
@@ -43,7 +42,6 @@ const nav = `<a href="/about/" data-nav="about">About</a>
 const header = `<header class="masthead">
   ${brand}
   <nav class="header-nav" aria-label="Main navigation">${nav}</nav>
-  ${playback.trim()}
   <button id="menu-open" class="menu-toggle" aria-haspopup="dialog" aria-label="Open navigation"><span></span><span></span></button>
 </header>`;
 const menu = `<dialog class="site-menu" id="site-menu" aria-labelledby="menu-title">

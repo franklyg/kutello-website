@@ -38,13 +38,6 @@ body[data-page="home"]:not(.is-scrolled) .masthead {
 body[data-page="home"]:not(.is-scrolled) .wordmark img, .site-menu .wordmark img,
 .footer-wordmark img { filter:invert(1) }
 .header-nav { gap:clamp(18px,2.3vw,45px) }
-.global-controls {
-  position:static; gap:14px; border:none; background:none; color:inherit;
-  padding:0; backdrop-filter:none; border-radius:0;
-}
-.global-controls button { min-height:44px }
-.control-divider { background:currentColor; opacity:.3 }
-.motion-control { opacity:1 }
 .menu-toggle { margin-right:-5px }
 
 /* Three scenes share the same title area, controls and baseline. */
@@ -238,9 +231,6 @@ body[data-page="home"]:not(.is-scrolled) .wordmark img, .site-menu .wordmark img
 
 @media (max-width:1050px) {
   .masthead { gap:20px }
-  .global-controls { gap:3px }
-  .global-controls button { width:40px; justify-content:center }
-  #motion-label, #sound-label, .control-divider { display:none }
   .hero-copy { max-width:79% }
   .hero-copy h1 { font-size:8vw }
   .hero-description { max-width:min(43ch,56vw) }

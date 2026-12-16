@@ -1,5 +1,4 @@
 import {LandscapeRenderer,ObjectRenderer} from './gpu.js';
-import {AmbientAudio} from './audio.js';
 
 const worlds=[
   {name:'The Quiet Expanse',slug:'the-quiet-expanse',element:'SAND',category:'A STUDY IN STILLNESS',title:['Beyond','the familiar.'],description:"Some places don't exist.<br>Until you let your mind go there.",image:'/assets/expanse.webp',frequencies:[110,164.81,220,277.18],filter:330},
@@ -15,7 +14,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer=matchMedia('(pointer: fine)');
 const state={world:Number($('#page-content').dataset.world),motion:!reduced.matches,scroll:0,speed:0,pointer:{x:.5,y:.5},visible:true,atlas:false};
 let main=$('#page-content');
-let renderer=null,sculpture=null,audio=null,images=null;
+let renderer=null,sculpture=null,images=null;
 let pageAbort=null,reveals=null,scrollFrame=0,previousScroll=scrollY,previousScrollTime=performance.now();
 let passage=null,wordSpans=[],atlasEntries=[],chapters=[],outro=null,aboutImage=null;
 let navigationSequence=0,navigating=false,currentUrl=location.pathname+location.search+location.hash;
@@ -28,7 +27,6 @@ const agency = document.body.dataset.site === 'kutello';
 const agencyRoutes = /^\/(?:about\/|pricing\/|contact\/|services\/(?:[a-z-]+\/)?)?$/;
 const projectRoutes=new Set(['/otherwhere/','/worlds/','/otherwhere/about/','/field-notes/','/field-notes/the-shape-of-silence/','/field-notes/a-study-in-weightlessness/','/field-notes/light-as-a-material/',...worlds.map((_,i)=>worldURL(i))]);
 const knownRoute = path => agency ? agencyRoutes.test(path) : projectRoutes.has(path);
-try{if(localStorage.getItem('otherwhere-motion')==='off')state.motion=false;}catch{}
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 
 function hydrateIcons(){
@@ -71,7 +69,7 @@ function setWorld(index,{home=false,instant=false}={}){
   index=(index+worlds.length)%worlds.length;
   state.world=index;document.body.dataset.world=String(index);
   if (portraitSource) portraitSource.srcset=portraitImages[index];
-  $('#fallback').src=sceneImages[index];renderer?.setWorld(index);audio?.tune(index);
+  $('#fallback').src=sceneImages[index];renderer?.setWorld(index);
   if(main.dataset.page==='atlas'){
     $('#atlas-current-number').textContent=`0${index+1} / ${worlds[index].element}`;
     $('#atlas-current-name').textContent=worlds[index].name;
@@ -318,22 +316,10 @@ menu.addEventListener('close',()=>{document.body.style.overflow='';if(!navigatin
 
 function applyMotion(){
   document.body.classList.toggle('motion-paused',!state.motion);
-  $('#motion-label').textContent=state.motion?'Motion on':'Motion off';
-  $('#motion').setAttribute('aria-pressed',String(state.motion));
-  $('#motion').setAttribute('aria-label',state.motion?'Pause animated effects':'Enable animated effects');
   renderer?.request();sculpture?.request();requestScroll();
 }
-$('#motion').addEventListener('click',()=>{state.motion=!state.motion;try{localStorage.setItem('otherwhere-motion',state.motion?'on':'off');}catch{}applyMotion();});
 reduced.addEventListener('change',()=>{state.motion=!reduced.matches;applyMotion();});
-let soundBusy=false;
-$('#sound').addEventListener('click',async()=>{
-  if(soundBusy)return;soundBusy=true;
-  try{if(!audio)audio=new AmbientAudio(worlds,state.world);const enabled=await audio.toggle();$('#sound').setAttribute('aria-pressed',String(enabled));$('#sound').setAttribute('aria-label',`Turn ambient sound ${enabled?'off':'on'}`);$('#sound-label').textContent=enabled?'Sound on':'Sound off';}
-  catch{$('#announcement').textContent='Sound could not start. You can still explore the site.';$('#sound-label').textContent='Try sound';}
-  finally{soundBusy=false;}
-});
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden){renderer?.request();sculpture?.request();if(audio?.enabled)audio.context.resume().catch(()=>{});}
-  else audio?.context.suspend().catch(()=>{});
+  if(!document.hidden){renderer?.request();sculpture?.request();}
 });
 mountPage();applyMotion();
