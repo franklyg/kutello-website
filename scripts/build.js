@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {disciplines, services, packages, rates, retainerTerms} from './catalogue.js';
 
-// The static host caches CSS and JS for a year. Revisions need fresh URLs.
+// The static host caches styles, scripts and images for a year.
 const revision = async file => {
   const hash = createHash('sha256').update(await readFile(file)).digest('hex').slice(0,10);
   return `/${file}?v=${hash}`;
@@ -18,16 +18,24 @@ const number = i => String(i + 1).padStart(2,'0');
 const escape = text => text.replaceAll('&','&amp;').replaceAll('"','&quot;');
 const scenes = ['signal','relay','sequence'];
 const artwork = {
-  signal: 'A vermilion billboard with a pattern of black bars above a volcanic plain',
+  signal: 'A slate blue billboard with pale bars fading into dots above a volcanic plain',
   relay: 'A silver radio telescope on a concrete base in a tidal inlet',
-  sequence: 'Red glass set between staggered concrete fins on black gravel',
-  portal: 'Red-edged concrete openings framing a mountain reflected in water',
-  broadcast: 'A red flag with three black stripes blowing above a rocky coast',
+  sequence: 'Blue glass set between staggered concrete fins on charcoal gravel',
+  portal: 'Nested concrete openings framing a mountain reflected in water',
+  broadcast: 'A monumental slate blue loudspeaker on a concrete plinth beside breaking waves',
   aperture: 'An oversized camera lens reflecting an inverted mountain range',
-  conduit: 'Parallel steel pipes and a red cable crossing black basalt',
-  span: 'A narrow red bridge linking two cliffs above a winding river'
+  conduit: 'Parallel steel pipes and a blue cable crossing dark basalt',
+  span: 'A narrow bridge linking two cliffs above a winding river'
 };
-const asset = name => `/assets/agency/${name}.webp`;
+const imageNames = [
+  ...Object.keys(artwork),
+  ...scenes.map(name => 'portrait/' + name),
+  ...[...scenes, ...disciplines.map(d => d.image)].map(name => 'menu/' + name)
+];
+const imageURLs = new Map(await Promise.all(imageNames.map(async name =>
+  [name, await revision(`assets/agency/${name}.webp`)]
+)));
+const asset = name => imageURLs.get(name);
 const portrait = name => asset('portrait/'+name);
 const portraitMedia = '(max-aspect-ratio: 1/1)';
 const image = (name, alt = '') => `<img src="${asset(name)}" alt="${alt}" width="1536" height="1024" loading="lazy">`;
@@ -121,7 +129,7 @@ ${body}
 ${footer(kind === 'contact')}
 </main>
 <div class="page-progress" aria-hidden="true"><i id="page-progress-fill"></i></div>
-<div class="route-curtain" id="route-curtain" aria-hidden="true"><span>KUTELLO</span><span id="route-label">Kutello</span></div>
+<div class="route-curtain" id="route-curtain" aria-hidden="true">${logo}<span id="route-label">Kutello</span></div>
 <p class="sr-only" id="announcement" aria-live="polite"></p>
 ${menu}
 </body>

@@ -1,6 +1,6 @@
 # Kutello image direction
 
-The agency’s eight editorial images use monumental forms in volcanic landscapes. Charcoal, silver and a measured use of vermilion link the campaign graphics to the industrial structures. The images are conceptual studies. Keep them separate from client work and the original Otherwhere artwork.
+The agency’s eight editorial images use monumental forms in volcanic landscapes. Deep charcoal (#18292F) grounds the cliffs and shadows. Slate blue (#315D70) colours the architectural details and campaign graphics. Mist grey (#E8EFF0) picks out the highlights, billboard pattern and breaking waves. Natural light and texture give the photographs intermediate tones. The images are conceptual studies. Keep them separate from client work and the original Otherwhere artwork.
 
 ## Files and use
 
@@ -17,7 +17,59 @@ The built-in image generation tool produced eight 1536 × 1024 landscapes and th
 | [conduit.webp](assets/agency/conduit.webp) | Technology & Automation, AI & Automation |
 | [span.webp](assets/agency/span.webp) | Why Kutello partnership feature, Website Management |
 
-## Generation prompts
+## Broadcast artwork for Marketing & Growth
+
+The slate blue loudspeaker represents the reach of a campaign. The wide composition keeps the full sculpture, volcanic rocks and breaking waves in frame on the homepage, Services and Paid Media. The menu uses the closer composition so the shape remains clear at thumbnail size.
+
+Both compositions were made with the built-in image generation tool.
+
+### Initial scene and [menu thumbnail](assets/agency/menu/broadcast.webp)
+
+```text
+Create a single landscape 3:2 edge-to-edge editorial photograph, 1536 × 1024. A minimalist, surreal brutalist public artwork on a wild Icelandic basalt shoreline, commissioned for a contemporary design and marketing agency. The subject is ONE monumental architectural PA loudspeaker, a huge slate blue #315D70 folded-metal rectangular horn speaker on a single squat plain board-formed concrete plinth, facing out over the sea. A clean, unmistakable flared loudspeaker silhouette, like an analogue public-address horn scaled up to the size of a house. Seen from a slightly low three-quarter angle, its narrow ribbed cylindrical rear on the left, opening wide towards the viewer and towards the right. The flared mouth is a broad horizontal rectangle with very subtly rounded corners. A dark recessed throat with a small, finely perforated metal grille deep inside. A single thin pale mist-grey lip catches the light. Precise fabrication, restrained industrial detailing. Bold graphic mass and diagonal planes. The horn sits firmly supported by the plinth.
+Composition: the complete horn is isolated against bright pale mist grey #E8EFF0 overcast sky, centred in the middle 55 percent of the frame height, around 62 percent of the frame width. Leave sky above, and low black volcanic rocks in the foreground. A heavy Atlantic wave breaking into white spray at right, a distant hazy sea stack at left. A low horizon. Clear visual hierarchy, just one object. The artwork must also read clearly in a wide centre crop.
+Style: high-end architectural photography for a Swiss design magazine. Tactile concrete, subtly weathered matte powder-coated metal, crisp slanted highlights, atmospheric sea mist, fine analogue film grain. A limited cool tritone palette with deep charcoal #18292F in the shadows, rich slate blue on the horn and silver mist grey in the light. No warm tones or red. No people, flags, poles, words, letters, numbers, logos, graphic overlays, cables, handles, extra speakers, borders or watermarks.
+```
+
+### Wider framing for [the website](assets/agency/broadcast.webp)
+
+```text
+Precise framing edit of the attached photograph. Pull the camera back to show a wider view of the coast. Keep the identical monumental slate blue public-address horn on its squat concrete plinth with the same polished lip, three-quarter angle, perspective and materials. Preserve the tonal palette of #18292F deep charcoal, #315D70 slate blue and #E8EFF0 mist grey, the cool editorial photography and dramatic weather.
+For a wide website banner crop, the entire sculpture including its plinth must fit inside the CENTRE HALF of the image height. Leave the top quarter of the picture purely empty mist-grey sky. Leave the bottom quarter of the picture purely black basalt rocks. Keep the horn itself centred horizontally occupying about half the image width. Show the distant sea stacks and rolling white surf at left and a large crashing wave at right. Give the scene a sense of epic landscape scale. Retain one single wide 3:2 photograph, 1536 × 1024, no frames, no typography, no symbols, no people.
+```
+
+## Brand colour edits
+
+The built-in image generation tool edited the seven other scenes individually. These colour edits apply to both the landscape images and the three portrait compositions. Create menu thumbnails from the finished landscape images. Keep the text area dark on all three slides and check the mobile crops separately.
+
+The exact edit prompts combine the following common instruction, one orientation instruction and one scene instruction, separated by spaces.
+
+```text
+Use case: precise-object-edit. Perform a strictly colour-only edit of the attached photograph, which is the edit target for a brutalist agency website. Preserve the exact camera, subject, crop, placement, scale, texture, analogue grain, illumination, negative space, perspective, silhouettes and all existing details. Use just Kutello’s cool tritone brand palette. Deep charcoal #18292F grounds the dark sky, shadows and stone. Slate blue #315D70 is the distinct blue accent replacing all red, with mist grey #E8EFF0 for reflections, light and graphic highlights. Use intermediate tonal values of these hues for photographic modelling and preserve the deep blacks. Keep strong contrast with crisp, rich slate pigmentation and clean neutral highlights. No red or warm colour anywhere. No new elements, graphics, logos, writing, UI, frames or swatches. Return one edge-to-edge photograph.
+```
+
+### Orientation
+
+- **Landscape** — Keep the input’s exact horizontal 3:2 landscape composition.
+- **Portrait** — Keep the input’s exact vertical 2:3 portrait composition, including the dark negative space above.
+
+### Scene instructions
+
+The portrait editions of relay and sequence use the same scene instructions as their landscape counterparts.
+
+- **signal** — Make the entire former red billboard panel a solid slate blue #315D70. Make its graduated vertical bars and halftone dots light mist grey #E8EFF0 so this graphic stays bold and legible against slate. Keep the large dark negative space to the left for site type. No lettering.
+- **portrait/signal** — Make the entire former red billboard panel a solid slate blue #315D70. Make the graduated bars and dots light mist grey #E8EFF0 across it, bold and legible. Retain the precise size and position of the billboard low and right, and preserve the expanse of dark, quiet sky for typography. No lettering.
+- **relay** — The feed horn and its arm change from red to clearly defined slate blue #315D70. Keep the reflective dish in bright silvery mist grey with sharp, delicate metallic ribs. Preserve dark open sky for text.
+- **sequence** — Change the one red glass pane to visibly translucent, luminous slate blue #315D70, throwing a cool blue-grey reflection across the gravel, with a fine mist-grey glint on its polished edges. Preserve the exact fins with their light concrete faces, dark shadows and empty sky.
+- **portal** — The thin red inner reveals around each nested square opening and their reflections become rich slate blue #315D70 with a fine light mist-grey glint. Retain the exact bold diagonal shadows and the mountain reflection. Keep the lights and darks balanced.
+- **aperture** — The red arc inside the lens becomes a clear slate-blue optical coating #315D70 with a fine mist-grey glint. Keep the high-key pale mist-grey sky, charcoal knurled barrel, sharply inverted mountains and detailed reflection.
+- **conduit** — Preserve the three parallel steel pipes with silvery mist grey highlights and the small right-angle bends. Replace the thin red cable with a distinctly visible slate blue #315D70 cable catching a pale mist grey highlight against the deep charcoal basalt rock.
+- **span** — The narrow red bridge crossing the valley becomes a slate blue #315D70 bridge with a distinct light mist-grey sunlit top edge. Keep it as a single strong, perfectly straight horizontal line visibly contrasting against the charcoal canyon. Preserve the winding mist-grey river and fog.
+
+## Original scene prompts for reference
+
+The following prompts document the earlier artwork used as the edit targets. For future images, follow the current brand palette above.
+
 
 Each final prompt combines the shared direction, one framing instruction and the corresponding scene below, separated by line breaks.
 
@@ -29,7 +81,7 @@ Use case: stylized-concept. Produce a single edge-to-edge 3:2 landscape editoria
 
 Full-bleed wide website hero background. The subject rises at 70% from the left, its centre at mid-height. Fill the left 48% with uninterrupted dark charcoal-grey atmospheric negative space for future white text. The top edge is dark and quiet. Keep the bottom fifth in deep shadow. The picture itself contains zero text.
 
-### Editorial framing for portal, broadcast, aperture, conduit and span
+### Editorial framing for portal, aperture, conduit and span
 
 Full-bleed three-by-two horizontal composition for an editorial feature. Compose for a centre crop into both a portrait and a very wide landscape strip. Centre the striking details near the middle of the frame. A real environment, no studio background.
 
@@ -48,10 +100,6 @@ A striking freestanding row of six enormous parallel vertical fins cast in raw p
 ### portal
 
 Look straight through a sequence of massive perfectly aligned rectangular openings cut into thick black board-formed concrete walls, each opening lined with a very thin, perfectly crisp, solid vermilion steel bezel. Nesting window frames receding towards a central vanishing point. Beyond the last frame we see distant snowy black mountain peaks in a silver mist. Shallow water on the ground reflects the rectangular outlines and the landscape. Deep brutalist architectural shadows, sharp oblique streak of daylight on the pitted concrete from an opening in the ceiling. A metaphor for digital interfaces as portals into the world. Perfect dead-on formal architectural symmetry. No light strips or neon.
-
-### broadcast
-
-A singular giant, billowing square vermilion campaign flag on a tall slim brushed steel flagpole planted on top of a rough black volcanic rock outcrop. A bold graphic of three parallel thick black diagonal slashes screen-printed on the vibrant red cloth, no logos. The cloth ripples and snaps sideways in the wind. Tight low-angle view so the flag is big and bold around the centre of the photograph, steel pole just left of centre. Windblown sea mist over distant sharp black coastal headlands on the bottom edge. Pale foggy near-white sky. The drama of a bold statement carried over a distance.
 
 ### aperture
 

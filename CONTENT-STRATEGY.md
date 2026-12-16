@@ -33,7 +33,7 @@ Keep the original Arial and Helvetica stack, ink and paper colours, responsive g
 
 The agency layout in [agency.css](agency.css) aligns headings, body copy and imagery to a shared pair of columns. The four service images use the same 16:9 crop and line up in rows. On phones they stack in reading order. The three engagement options use short text with aligned links. Playback controls sit in the fixed header to keep links and form fields clear.
 
-Kutello uses [eight original brutalist scenes](IMAGE-DIRECTION.md) in place of the atlas landscapes. Three serve as animated backgrounds and still-image fallbacks. Four represent the disciplines. A bridge illustrates collaboration. The eight service pages each have a distinct cover. Keep the vermilion accent in the artwork and preserve the existing interface colours. Otherwhere continues to use its three original landscapes.
+Kutello uses [eight original brutalist scenes](IMAGE-DIRECTION.md) in place of the atlas landscapes. Three serve as animated backgrounds and still-image fallbacks. Four represent the disciplines. A bridge illustrates collaboration. The eight service pages each have a distinct cover. Use deep charcoal (#18292F), slate blue (#315D70) and mist grey (#E8EFF0) for the imagery. Keep the interface colours unchanged. Otherwhere continues to use its three original landscapes.
 
 ## Service architecture
 
@@ -104,7 +104,7 @@ The starting rate for a brand hero video includes pre-production and one filming
 
 ## Maintenance and review
 
-Edit the shared catalogue in `scripts/catalogue.js`, agency sections and page templates in `scripts/build.js` and shared playback markup in `scripts/controls.html`. Run `npm run build` to regenerate the 13 agency HTML files after editing the templates, styles or app script. The build adds a content hash to the URLs of the agency stylesheet, editorial styles and app script so returning visitors get the current files. Run `npm run build:static` to refresh the static export in `public/`. The ten atlas pages remain static and editable individually. Use `npm test` to check the generated pages and `npm run preview` for visual review. The project has no separate lint or type-check command.
+Edit the shared catalogue in `scripts/catalogue.js`, agency sections and page templates in `scripts/build.js` and shared playback markup in `scripts/controls.html`. Run `npm run build` to regenerate the 13 agency HTML files after editing the templates, styles or app script. The build adds a content hash to the URLs of the agency images, stylesheets and app script so returning visitors get the current files. Run `npm run build:static` to refresh the static export in `public/`. The ten atlas pages remain static and editable individually. Use `npm test` to check the generated pages and `npm run preview` for visual review. The project has no separate lint or type-check command.
 
 Keep one meaningful H1, unique titles and descriptions, accurate Open Graph text, concise alternative text for meaningful images and descriptive in-page links. There was no existing structured data. Review the menu, keyboard focus, reduced motion, pricing on narrow screens and the draft recipient after changes.
 
