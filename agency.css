@@ -40,69 +40,192 @@ body[data-page="home"]:not(.is-scrolled) .wordmark img, .site-menu .wordmark img
 .header-nav { gap:clamp(18px,2.3vw,45px) }
 .menu-toggle { margin-right:-5px }
 
-/* Layered page wipe: brand slates lead, paper curtain finishes. */
+/* Menu: slide up over a frosted ink glass.
+   Glass lives on a static ::before so item motion doesn’t thrash backdrop-filter. */
+.site-menu {
+  --menu-ease: cubic-bezier(.22, 1, .36, 1);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  isolation: isolate;
+  color: var(--paper);
+  background: #181816d9;
+  border: 1px solid color-mix(in srgb, var(--paper) 14%, transparent);
+  box-shadow: 0 -24px 80px #00000055;
+  transform: translate3d(0, 100dvh, 0);
+  opacity: 1;
+  transition: transform .7s var(--menu-ease);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.site-menu::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--ink) 58%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  transform: translateZ(0);
+}
+.site-menu.is-open { transform: translate3d(0, 0, 0) }
+.site-menu::backdrop {
+  background: color-mix(in srgb, var(--ink) 48%, transparent);
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.site-menu.is-open::backdrop { opacity: 1 }
+.site-menu .menu-head,
+.site-menu .menu-body {
+  position: relative;
+  z-index: 1;
+}
+.site-menu .menu-head {
+  border-bottom-color: color-mix(in srgb, var(--paper) 16%, transparent);
+}
+@keyframes menu-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.site-menu .menu-head,
+.site-menu .menu-intro,
+.site-menu .menu-world,
+.site-menu .menu-small {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+.site-menu .menu-head { --i: 0 }
+.site-menu .menu-intro { --i: 1 }
+.site-menu .menu-world:nth-child(1) { --i: 2 }
+.site-menu .menu-world:nth-child(2) { --i: 3 }
+.site-menu .menu-world:nth-child(3) { --i: 4 }
+.site-menu .menu-world:nth-child(4) { --i: 5 }
+.site-menu .menu-small { --i: 6 }
+.site-menu.is-open .menu-head,
+.site-menu.is-open .menu-intro,
+.site-menu.is-open .menu-world,
+.site-menu.is-open .menu-small {
+  animation: menu-rise .55s var(--menu-ease) both;
+  animation-delay: calc(160ms + (var(--i) * 42ms));
+}
+@supports not (background: color-mix(in srgb, black 50%, transparent)) {
+  .site-menu { border-color: #eeece624 }
+  .site-menu::before { background: #18181694 }
+  .site-menu::backdrop { background: #1818167a }
+  .site-menu .menu-head { border-bottom-color: #eeece629 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-menu {
+    transform: none;
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+  .site-menu.is-open { opacity: 1; transform: none }
+  .site-menu .menu-head,
+  .site-menu .menu-intro,
+  .site-menu .menu-world,
+  .site-menu .menu-small {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+body.motion-paused .site-menu .menu-head,
+body.motion-paused .site-menu .menu-intro,
+body.motion-paused .site-menu .menu-world,
+body.motion-paused .site-menu .menu-small {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+@media (max-width: 700px) {
+  .site-menu::before {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+
+/* Page transition: fade in + slide up to solid, hold, fade out. */
 .route-curtain,
 .route-curtain.is-covering,
 .route-curtain.is-leaving {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  visibility: visible !important;
   background: transparent;
   color: inherit;
   transform: none !important;
   transition: none !important;
   display: block;
   pointer-events: none;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 .route-curtain.is-covering,
 .route-curtain.is-leaving { pointer-events: all }
-.route-slate {
-  --route-stagger: 85ms;
-  --route-delay: calc(var(--i) * var(--route-stagger));
-  --route-leave: calc(var(--i) * var(--route-stagger));
+.route-panel {
+  --route-ease: cubic-bezier(.22, 1, .36, 1);
   position: absolute;
   inset: 0;
-  display: block;
-  transform: translateY(105%);
-  transition: transform .7s var(--ease);
-  transition-delay: 0ms;
-  will-change: transform;
-}
-.route-slate:nth-child(1) { background: #e8eff0; z-index: 1 }
-.route-slate:nth-child(2) { background: #315d70; z-index: 2 }
-.route-slate:nth-child(3) { background: #244856; z-index: 3 }
-.route-slate:nth-child(4) { background: #18292f; z-index: 4 }
-.route-slate-final {
-  z-index: 5;
-  background: var(--paper);
-  color: var(--ink);
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 20px;
+  color: var(--ink);
+  background: var(--paper);
+  opacity: 0;
+  transform: translate3d(0, 105%, 0);
+  transition:
+    transform .78s var(--route-ease),
+    opacity .78s var(--route-ease);
+  transition-delay: 0ms;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
-.route-slate-final > img {
+.route-panel > img {
   height: clamp(2rem, 9vw, 9rem);
   width: auto;
   display: block;
 }
-.route-slate-final > span {
+.route-panel > span {
   font-size: .75rem;
   letter-spacing: .1em;
   text-transform: uppercase;
 }
-.route-curtain.is-covering .route-slate {
-  transform: translateY(0);
-  transition-delay: var(--route-delay);
+/* Cover: fade in opaque while sliding up. */
+.route-curtain.is-covering .route-panel {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
 }
-/* Same stagger on the way out. */
-.route-curtain.is-leaving .route-slate {
-  transform: translateY(-105%);
-  transition-delay: var(--route-leave);
+/* Leave: fade out in place. */
+.route-curtain.is-leaving .route-panel {
+  transform: translate3d(0, 0, 0);
+  opacity: 0;
+  transition:
+    opacity .65s var(--route-ease),
+    transform 0s linear;
 }
-.route-curtain.is-reset .route-slate {
+.route-curtain.is-reset .route-panel {
   transition: none !important;
-  transition-delay: 0ms !important;
+  transform: translate3d(0, 105%, 0) !important;
+  opacity: 0 !important;
 }
-body.motion-paused .route-slate { transition: none !important }
+body.motion-paused .route-panel { transition: none !important }
 
 /* Three scenes share the same title area, controls and baseline. */
 .landscape { background:#18292f }

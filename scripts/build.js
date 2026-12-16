@@ -130,11 +130,7 @@ ${footer(kind === 'contact')}
 </main>
 <div class="page-progress" aria-hidden="true"><i id="page-progress-fill"></i></div>
 <div class="route-curtain" id="route-curtain" aria-hidden="true">
-  <i class="route-slate" style="--i:0" aria-hidden="true"></i>
-  <i class="route-slate" style="--i:1" aria-hidden="true"></i>
-  <i class="route-slate" style="--i:2" aria-hidden="true"></i>
-  <i class="route-slate" style="--i:3" aria-hidden="true"></i>
-  <div class="route-slate route-slate-final" style="--i:4">
+  <div class="route-panel">
     ${logo}
     <span id="route-label">Kutello</span>
   </div>

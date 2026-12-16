@@ -10,6 +10,7 @@ const $$=(query,root=document)=>[...root.querySelectorAll(query)];
 const clamp=(n,min=0,max=1)=>Math.max(min,Math.min(max,n));
 const worldURL=index=>`/worlds/${worlds[index].slug}/`;
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer=matchMedia('(pointer: fine)');
 const state={world:Number($('#page-content').dataset.world),motion:!reduced.matches,scroll:0,speed:0,pointer:{x:.5,y:.5},visible:true,atlas:false};
@@ -247,12 +248,19 @@ async function navigate(url,{pop=false}={}){
   const requestedUrl=url.pathname+url.search+url.hash;
   const restoreY=pop?(scrollPositions.get(requestedUrl)??0):0;
   scrollPositions.set(currentUrl,scrollY);
-  if(menu.open)menu.close();
-  curtain.classList.remove('is-leaving','is-reset');curtain.classList.add('is-covering');
+  if(menu.open){menu.classList.remove("is-open");menu.close();};
   $('#route-label').textContent=agency ? (url.pathname.split('/')[1] || 'Home') : url.pathname==='/otherwhere/about/'?'A little less ordinary.':url.pathname==='/worlds/'?'Choose your elsewhere.':'Somewhere new.';
   try{
-    const coverMs=agency?1100:400;
-    const leaveMs=agency?1100:650;
+    const coverMs=agency?1200:400;
+    const leaveMs=agency?650:650;
+    // Paint the parked (off-screen) slate state before covering so mobile Safari runs the transition.
+    curtain.classList.remove('is-leaving');
+    curtain.classList.add('is-reset');
+    void curtain.offsetWidth;
+    await nextFrame();
+    if(sequence!==navigationSequence)return;
+    curtain.classList.remove('is-reset');
+    curtain.classList.add('is-covering');
     const [parsed]=await Promise.all([fetchPage(url),delay(state.motion?coverMs:0)]);
     if(sequence!==navigationSequence)return;
     clearTimeout(sceneTimer);sceneSequence++;
@@ -274,10 +282,10 @@ async function navigate(url,{pop=false}={}){
     }
     (anchor || main).focus({preventScroll:true});
     $('#announcement').textContent=`${document.title.replace(' — OTHERWHERE','')}. Page loaded.`;
-    await delay(state.motion?90:0);if(sequence!==navigationSequence)return;
+    await delay(state.motion?320:0);if(sequence!==navigationSequence)return;
     curtain.classList.add('is-leaving');curtain.classList.remove('is-covering');
     await delay(state.motion?leaveMs:0);if(sequence!==navigationSequence)return;
-    curtain.classList.add('is-reset');curtain.classList.remove('is-leaving');void curtain.offsetHeight;curtain.classList.remove('is-reset');navigating=false;
+    curtain.classList.add('is-reset');curtain.classList.remove('is-leaving');void curtain.offsetWidth;curtain.classList.remove('is-reset');navigating=false;
     requestScroll();
   }catch(error){if(sequence!==navigationSequence)return;navigating=false;location.assign(url.href);}
 }
@@ -287,11 +295,11 @@ document.addEventListener('click',event=>{
   if(select){setWorld(Number(select.dataset.selectWorld),{home:true});return;}
   const arrow=event.target.closest('[data-direction]');if(arrow){setWorld(state.world+Number(arrow.dataset.direction),{home:true});return;}
   const link=event.target.closest('a[href]');
-  if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target||link.hasAttribute('download'))return;
+  if(!link||event.button>0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target||link.hasAttribute('download'))return;
   const url=new URL(link.href,location.href);
   if(url.origin!==location.origin||!knownRoute(url.pathname))return;
   if(url.pathname===location.pathname&&url.search===location.search){
-    if(menu.open)menu.close();
+    if(menu.open){menu.classList.remove('is-open');menu.close();}
     if(url.hash&&url.hash!=='#page-content')return;
     main.focus({preventScroll:true});
     event.preventDefault();window.scrollTo({top:0,behavior:state.motion?'smooth':'instant'});return;
@@ -312,9 +320,36 @@ document.addEventListener('keydown',event=>{
   if(main.dataset.page==='home'&&scrollY<innerHeight*.5&&['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();setWorld(state.world+(event.key==='ArrowRight'?1:-1),{home:true});}
 });
 
-$('#menu-open').addEventListener('click',()=>{menu.showModal();document.body.style.overflow='hidden';});
-$('#menu-close').addEventListener('click',()=>menu.close());
-menu.addEventListener('close',()=>{document.body.style.overflow='';if(!navigating)$('#menu-open').focus();});
+let menuClosing=false;
+function openMenu(){
+  if(menu.open||menuClosing)return;
+  menu.showModal();
+  document.body.style.overflow='hidden';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>menu.classList.add('is-open')));
+}
+function closeMenu(){
+  if(!menu.open||menuClosing)return;
+  menuClosing=true;
+  menu.classList.remove('is-open');
+  const finish=event=>{
+    if(event&&event.target!==menu)return;
+    menu.removeEventListener('transitionend',finish);
+    clearTimeout(fallback);
+    if(menu.open)menu.close();
+    menuClosing=false;
+  };
+  menu.addEventListener('transitionend',finish);
+  const fallback=setTimeout(finish,state.motion?900:50);
+}
+$('#menu-open').addEventListener('click',openMenu);
+$('#menu-close').addEventListener('click',closeMenu);
+menu.addEventListener('cancel',event=>{event.preventDefault();closeMenu();});
+menu.addEventListener('close',()=>{
+  menu.classList.remove('is-open');
+  menuClosing=false;
+  document.body.style.overflow='';
+  if(!navigating)$('#menu-open').focus();
+});
 
 function applyMotion(){
   document.body.classList.toggle('motion-paused',!state.motion);
