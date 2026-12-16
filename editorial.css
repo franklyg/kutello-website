@@ -3,100 +3,11 @@
 @media(max-width:700px){.featured-note{grid-template-columns:1fr}.feature-image{height:65svh;max-height:580px}.feature-copy{padding:45px var(--gutter) 90px}.feature-copy h2{font-size:17vw;margin-top:35px}.feature-index{font-size:9rem}.notes-section{padding:70px var(--gutter) 85px}.notes-heading{align-items:start;flex-direction:column;gap:20px}.notes-grid,.notes-grid:has(>.note-card:nth-child(2):last-child){grid-template-columns:1fr;gap:45px}.note-card h3{font-size:2.1rem}.note-image{aspect-ratio:1.35}.behind-world{grid-template-columns:1fr;gap:60px;padding:70px var(--gutter) 85px}.behind-world h2,.notes-heading h2{font-size:16vw}.material-sheet h3{font-size:2.2rem}.journal-hero{padding-top:140px}.journal-hero h1{font-size:14vw;margin:40px 0}.journal-hero>div{flex-direction:column;gap:25px}.article-heading{padding-top:130px}.article-heading>.eyebrow{margin-top:40px}.article-heading h1{font-size:14vw}.article-deck{margin-top:30px}.article-image img{height:45svh}.article-image figcaption{font-size:.75rem;line-height:1.5}.article-image figcaption span{display:none}.article-layout{grid-template-columns:1fr;padding-top:45px;gap:50px}.article-layout aside{position:static;border-bottom:1px solid #18181640;padding-bottom:25px}.article-body p{font-size:1.0625rem}.article-body blockquote{margin:45px 0}.related-exploration{padding:50px var(--gutter)}.related-exploration img{height:400px}.related-exploration a>div{padding:22px;align-items:start;justify-content:end;flex-direction:column}.related-exploration .round-link{width:48px;height:48px;font-size:24px}}
 @media(prefers-reduced-motion:reduce){.note-image img,.related-exploration img{transition:none}}
 
-/* Kutello uses the same editorial grid and controls as the atlas. */
+
 .menu-small { flex-wrap:wrap; gap:24px }
 .footer-bottom nav { flex-wrap:wrap }
-[data-site="kutello"] .wordmark img { filter:invert(1); width:145px; height:auto }
-[data-site="kutello"] .hero-description { max-width:490px }
-[data-site="kutello"] .section-note { max-width:350px }
-[data-site="kutello"] .note-image img { object-position:80% 50% }
-@media (max-aspect-ratio:1/1) {
-  [data-site="kutello"] #fallback { object-position:80% 75% }
-}
-[data-site="kutello"] :is(.feature-image, .about-image) img { object-position:center }
-[data-site="kutello"] .article-image img[src$="/broadcast.webp"] { object-position:50% 34% }
-[data-site="kutello"] .beliefs small {
-  display:block; margin-top:20px; max-width:560px;
-  font-size:1.125rem; line-height:1.6; letter-spacing:normal; color:#4d4d46;
-}
-[data-site="kutello"] .material-sheet .line-link { width:100%; max-width:460px }
-[data-site="kutello"] .line-link { max-width:100% }
-[data-site="kutello"] .article-body .line-link { margin-top:35px }
-[data-site="kutello"] .article-body p { overflow-wrap:anywhere }
-[data-site="kutello"] .menu-worlds, [data-site="kutello"] .behind-world>* { min-width:0 }
-[data-site="kutello"] .menu-intro, [data-site="kutello"] .article-layout>* { min-width:0 }
-/* Reserve the same opening space as the atlas above the fixed playback controls. */
-[data-site="kutello"] .journal-hero { min-height:90svh; display:flex; flex-direction:column }
-[data-site="kutello"] .journal-hero .scroll-mark { align-self:flex-start; margin-top:auto }
-[data-site="kutello"] .journal-hero>div { margin-bottom:35px }
-[data-site="kutello"] .journal-hero>div>span { letter-spacing:normal; font-size:1rem }
-.pricing .article-body { margin:60px 0 0 auto }
-.pricing h3 { font-size:1.5rem; letter-spacing:-.04em; margin-bottom:18px }
-.rates { width:100%; border-collapse:collapse; font-size:1rem; line-height:1.5; align-self:start }
-.rates caption { text-align:left; margin-bottom:15px }
-.rates th,.rates td { text-align:left; font-weight:400; vertical-align:top; border-top:1px solid #18181644; padding:17px 12px 17px 0 }
-.rates thead { font-size:.75rem; text-transform:uppercase; letter-spacing:.07em }
-.rates td:last-child,.rates th:last-child { padding-right:0 }
-.rates small { display:block; color:#51514a; margin-top:4px }
-.rates a,.contact-email { text-decoration:underline; text-underline-offset:.22em }
-.rates a:hover,.contact-email:hover { color:#a15931 }
-.article-body .rates { margin:35px 0; table-layout:fixed }
-.contact-email, #inquiry [role=status] { overflow-wrap:anywhere }
-#inquiry { margin-top:38px; color-scheme:light }
-#inquiry label { display:block; font-size:.875rem; margin-bottom:26px }
-#inquiry :is(input,select,textarea) {
-  width:100%; display:block; font:inherit; font-size:1rem; line-height:1.5; padding:10px 0;
-  background:transparent; color:inherit; border:0; border-bottom:1px solid #18181666; border-radius:0;
-}
-#inquiry textarea { resize:vertical }
-#inquiry :focus-visible { outline:2px solid currentColor; outline-offset:5px }
-#inquiry [role=status] { margin-top:26px; line-height:1.6 }
-@media (min-width:601px) {
-  [data-site="kutello"] .hero-description { max-width:min(490px,60vw) }
-  [data-site="kutello"] .destination-grid .destination-card:nth-child(3) { grid-column:2/7 }
-  [data-site="kutello"] .destination-grid .destination-card:nth-child(4) { grid-column:8/13; margin-top:130px }
-  [data-site="kutello"] .destination-card:nth-child(4) .destination-image { aspect-ratio:1.15 }
-}
-@media (min-width:601px) and (max-width:900px) {
-  [data-site="kutello"] .section-note { margin-left:28px; margin-right:0 }
-}
-@media (max-width:700px) {
-  .comparison thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
-  .comparison,.comparison tbody { display:block }
-  .comparison tbody tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
-  .comparison tbody th { grid-column:1/-1 }
-  .comparison td { border:0; padding:0 5px 24px 0 }
-  .comparison td::before { content:attr(data-tier); display:block; font-size:.75rem; margin-bottom:6px; color:#51514a }
-  .rates { font-size:.875rem }
-  .rates th,.rates td { padding-right:5px; overflow-wrap:anywhere }
-  .rates thead { letter-spacing:normal }
-}
-@media (max-width:600px) {
-  [data-site="kutello"] .wordmark img { width:120px }
-  [data-site="kutello"] .home-hero { min-height:max(850px,calc(720px + 29vw)) }
-  [data-site="kutello"] .orbit-link>span:last-child { letter-spacing:0 }
-  [data-site="kutello"] .behind-world h2 { font-size:13vw }
-  [data-site="kutello"] .option-index { font-size:min(.65rem,2.5vw) }
-}
-
-/* Keep the off-screen curtain out of full-page captures and print. */
 .route-curtain:not(.is-covering):not(.is-leaving) { visibility:hidden }
-@media (max-width:380px) {
-  [data-site="kutello"] .home-hero { min-height:870px }
-}
-@media (min-width:1350px) and (min-height:851px) {
-  [data-site="kutello"] .home-hero { min-height:clamp(860px,calc(600px + 20vw),935px) }
-}
 @media (min-width:601px) and (max-width:900px) {
   .hero-number { bottom:245px }
 }
 html { scroll-padding-bottom:90px }
-[data-site="kutello"] .article-body p + p { margin-top:20px }
-.package-scope { margin:-18px 0 35px; border-bottom:1px solid #18181644 }
-.package-scope summary { padding:14px 0; cursor:pointer; line-height:1.5 }
-.package-scope summary:focus-visible { outline:2px solid currentColor; outline-offset:4px }
-.package-scope .rates { margin:15px 0 25px; font-size:.875rem; overflow-wrap:anywhere }
-.package-scope p { margin-bottom:22px }
-@media (max-width:365px) {
-  [data-site="kutello"] .contact-email { font-size:.875rem }
-}

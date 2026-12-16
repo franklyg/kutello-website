@@ -16,12 +16,12 @@ The starting project was OTHERWHERE, an interactive atlas. It had ten static pag
 
 | Page or route | Purpose and editorial decision | Existing pattern |
 | --- | --- | --- |
-| `/` | Introduce Kutello, the four disciplines, shared decisions and three ways to work together. The headline “Digital work with intent.” fits the two-line hero. The other scenes introduce services and process. | Scene selector, circular link, pinned passage, destination grid, featured note, three note cards and footer |
-| `/about/` | Explain how the business problem guides the work. Cover collaboration and the five steps in one place. | About hero, image and text, numbered manifesto, colophon and notes grid |
-| `/services/` | Help readers find a discipline and a relevant service. Each homepage card and menu row links to its corresponding section. | Journal introduction and two-column material sheets |
-| `/services/<service>/` | Explain a concrete need, the work, deliverables, options, rates and contact path. | Article heading, image, sticky aside and body with service tables and expandable comparisons |
-| `/pricing/` | Compare seven package categories and nine separate rates. Explain project payments, monthly commitments and third-party costs. | Journal and notes headings, material sheet rules, responsive tables |
-| `/contact/` | Offer direct email and an optional project brief. | Journal introduction, two-column material sheet, labelled fields and line link |
+| `/` | Lead with “Digital experiences built with intent.” Introduce the agency and its audience, four disciplines, five steps, shared responsibilities and three ways to work together. Close with an invitation to get in touch. | Three scenes, short pinned introduction, two-by-two service grid, numbered process, bridge feature, three engagement columns and shared footer |
+| `/about/` | Show how a business problem informs the work. Explain the decisions at each stage and what collaboration looks like. | Paired introduction, image and text, detailed process, collaboration and a separate interactive study |
+| `/services/` | Help readers choose a discipline and service. The homepage, menu and footer link to the same four sections. | Four consistent rows pairing an image and explanation with links to individual services |
+| `/services/<service>/` | Identify the service by name, then cover the client’s need, our approach, deliverables, options, rates and contact path. | Shared introduction, wide image, sticky contact link, ruled sections and expandable package comparisons |
+| `/pricing/` | Compare seven package categories and nine separate rates. Explain project payments, monthly commitments and third-party costs. | Direct links to packages and individual rates, responsive tables and billing terms |
+| `/contact/` | Offer direct email and an optional project brief. | Visible email address, labelled fields in pairs on larger screens, single column on phones and a draft button |
 | `/otherwhere/` and `/otherwhere/about/` | Preserve the original homepage and project explanation separately from agency messaging. | Original atlas identity, navigation, interactions and assets |
 | `/worlds/` and `/field-notes/` | Keep both original indexes and their six detail pages at their existing URLs. The menu and footer link back to Kutello. | Atlas preview, three interactive journeys, journal and three articles |
 
@@ -29,9 +29,9 @@ The atlas is presented as an interactive study. It carries no claim of a client 
 
 ### Design boundaries
 
-Keep the original Arial and Helvetica stack, ink and paper colours, responsive gutter, asymmetric grid, fixed controls, scroll reveals, page transitions and reduced-motion behaviour. The opening pages use the project’s existing material and journal styles. The Kutello header uses the supplied vector wordmark. The original OTHERWHERE mark remains in the atlas.
+Keep the original Arial and Helvetica stack, ink and paper colours, responsive gutter, scroll reveals, page transitions and reduced-motion behaviour. Use the same supplied SVG in the header, menu and footer. The footer links to the agency pages and each of the four disciplines. The original OTHERWHERE mark remains in the atlas.
 
-The fourth discipline required a fourth grid position. The additional rules in `editorial.css` accommodate the logo, image crops, process descriptions, service links, comparison tables, inquiry fields and longer text at responsive widths. The new journal introductions use the atlas’s opening height to keep fixed playback controls clear of the first content row.
+The agency layout in [agency.css](agency.css) aligns headings, body copy and imagery to a shared pair of columns. The four service images use the same 16:9 crop and line up in rows. On phones they stack in reading order. The three engagement options use short text with aligned links. Playback controls sit in the fixed header to keep links and form fields clear.
 
 Kutello uses [eight original brutalist scenes](IMAGE-DIRECTION.md) in place of the atlas landscapes. Three serve as animated backgrounds and still-image fallbacks. Four represent the disciplines. A bridge illustrates collaboration. The eight service pages each have a distinct cover. Keep the vermilion accent in the artwork and preserve the existing interface colours. Otherwhere continues to use its three original landscapes.
 
@@ -48,13 +48,15 @@ Website management and maintenance share a page so readers can compare ongoing i
 
 ## Partnership and action language
 
-The homepage introduces project work, ongoing support and specialized help. The About page explains how **Understand**, **Define**, **Create**, **Refine** and **Evolve** translate into decisions, feedback and optional support after delivery.
+The homepage introduces **Understand**, **Define**, **Create**, **Refine** and **Evolve**. About shows the client decisions and review points at each stage. For a defined project, invite the reader to discuss a brief. For ongoing partnerships, link to packages. For specialized support, link directly to individual rates.
 
 | Reader intent | Link or action | Destination |
 | --- | --- | --- |
 | Understand the offer | Explore our services | `/services/` |
 | Review the process | Explore our approach | `/about/#process` |
+| See options for one service | View service options | The service page’s `#options` section |
 | Compare fees | View service options or Compare all rates | `/pricing/` |
+| Choose recurring or one-time support | Compare packages or View individual rates | `/pricing/#packages` or `/pricing/#rates` |
 | Discuss a need | Start a conversation, Get in touch or Discuss your project | `/contact/` |
 | Prepare a message | Open email draft | The visitor’s email app, addressed to KutelloMarketingSolutions@protonmail.com |
 
@@ -102,7 +104,7 @@ The starting rate for a brand hero video includes pre-production and one filming
 
 ## Maintenance and review
 
-Edit the shared catalogue in `scripts/catalogue.js`, agency sections and page templates in `scripts/build.js` and shared playback markup in `scripts/controls.html`. Run `npm run build` to regenerate the 13 agency HTML files. The ten atlas pages remain static and editable individually. Use `npm test` to check the generated pages and `npm run preview` for visual review. The project has no separate lint or type-check command.
+Edit the shared catalogue in `scripts/catalogue.js`, agency sections and page templates in `scripts/build.js` and shared playback markup in `scripts/controls.html`. Run `npm run build` to regenerate the 13 agency HTML files after editing the templates, styles or app script. The build adds a content hash to the URLs of the agency stylesheet, editorial styles and app script so returning visitors get the current files. Run `npm run build:static` to refresh the static export in `public/`. The ten atlas pages remain static and editable individually. Use `npm test` to check the generated pages and `npm run preview` for visual review. The project has no separate lint or type-check command.
 
 Keep one meaningful H1, unique titles and descriptions, accurate Open Graph text, concise alternative text for meaningful images and descriptive in-page links. There was no existing structured data. Review the menu, keyboard focus, reduced motion, pricing on narrow screens and the draft recipient after changes.
 

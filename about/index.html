@@ -15,9 +15,10 @@
   <link rel="preload" as="image" href="/assets/agency/relay.webp" media="not all and (max-aspect-ratio: 1/1)" fetchpriority="high">
   <link rel="preload" as="image" href="/assets/agency/portrait/relay.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/editorial.css">
+  <link rel="stylesheet" href="/editorial.css?v=87b9e6f736">
+  <link rel="stylesheet" href="/agency.css?v=c48abff331">
   <script src="/vendor/lucide.min.js" defer></script>
-  <script type="module" src="/app.js"></script>
+  <script type="module" src="/app.js?v=67728b2ab7"></script>
 </head>
 <body data-page="about" data-world="1" data-site="kutello">
 <a class="skip-link" href="#page-content">Skip to content</a>
@@ -29,80 +30,101 @@
   <canvas id="world-canvas"></canvas><div class="landscape-shade"></div>
 </div>
 <div class="grain" aria-hidden="true"></div>
-<header class="masthead"><a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="145" height="39"></a>
-  <span class="masthead-caption">CREATIVE. DIGITAL. TECHNOLOGY.</span>
-  <nav class="header-nav" aria-label="Main navigation"><a href="/services/" data-nav="services">Services <span class="nav-count">04</span></a>
-    <a href="/about/" data-nav="about">About</a><a href="/contact/" data-nav="contact">Contact</a>
-    <button id="menu-open" class="menu-toggle" aria-haspopup="dialog" aria-label="Open navigation"><span></span><span></span></button>
-  </nav>
+<header class="masthead">
+  <a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="584" height="159"></a>
+  <nav class="header-nav" aria-label="Main navigation"><a href="/about/" data-nav="about">About</a>
+    <a href="/services/" data-nav="services">Services</a>
+    <a href="/pricing/" data-nav="pricing">Pricing</a>
+    <a href="/contact/" data-nav="contact">Contact</a></nav>
+  <div class="global-controls"><button class="sound-control" id="sound" aria-pressed="false" aria-label="Turn ambient sound on"><i class="sound-icon sound-off-icon" data-lucide="volume-x" aria-hidden="true"></i><i class="sound-icon sound-on-icon" data-lucide="audio-lines" aria-hidden="true"></i><span id="sound-label">Sound off</span></button><span class="control-divider"></span><button id="motion" class="motion-control" aria-pressed="true" aria-label="Pause animated effects"><i data-lucide="sparkles" aria-hidden="true"></i><span id="motion-label">Motion on</span></button></div>
+  <button id="menu-open" class="menu-toggle" aria-haspopup="dialog" aria-label="Open navigation"><span></span><span></span></button>
 </header>
 <main id="page-content" tabindex="-1" data-page="about" data-world="1" data-site="kutello">
-<section class="about-hero paper">
-    <p class="eyebrow">About Kutello</p><h1>How we work<br>with you.</h1>
-    <div class="about-lead"><span class="about-asterisk" aria-hidden="true"><i data-lucide="sparkles" aria-hidden="true"></i></span>
-      <p>Kutello brings strategy, design, development and marketing together around <em>your business.</em></p></div>
-    <a class="scroll-mark icon-link" href="#the-idea">OUR PHILOSOPHY <i data-lucide="arrow-down" aria-hidden="true"></i></a>
-  </section>
-  <section class="about-idea" id="the-idea">
-    <div class="about-image"><img src="/assets/agency/portal.webp" alt="Red-edged concrete openings framing a mountain reflected in water" width="1536" height="1024" loading="lazy"></div>
-    <div class="about-idea-copy"><p class="eyebrow">Our philosophy</p><h2 class="reveal">Purpose<br>comes first.</h2>
+<header class="journal-hero paired paper">
+    <div class="title-block"><div class="eyebrow">About Kutello</div><h1>A thoughtful approach to digital work.</h1></div>
+    <div class="copy"><p>Kutello is a creative and technology agency. We bring design, development and marketing together to help businesses reach customers and make their work easier to manage.</p><div class="hero-actions"><a class="scroll-mark icon-link" href="#process">Our process <i data-lucide="arrow-down" aria-hidden="true"></i></a></div></div>
+  </header>
+  <section class="agency-section paired feature" id="the-idea">
+    <img src="/assets/agency/portal.webp" alt="Red-edged concrete openings framing a mountain reflected in water" width="1536" height="1024" loading="lazy">
+    <div class="copy">
+      <p class="eyebrow">Our philosophy</p><h2 class="display reveal">Clarity informs everything we do.</h2>
       <p>A request for a new website often starts with a more specific problem. Customers may struggle to compare products, or your team may spend hours updating a single page.</p>
       <p>We look at that problem together before deciding what to build. Sometimes a clearer product page or a simpler editing process is the right place to begin.</p>
     </div>
   </section>
-  <section class="about-manifesto paper" id="process">
-    <h2 class="eyebrow">Our process / From the first conversation to ongoing support</h2>
-    <div class="beliefs">
-      <p class="reveal"><span>01</span>Understand<small>We ask what you want to change, who it affects and what you’ve already tried.</small></p>
-      <p class="reveal"><span>02</span>Define<small>Together we agree on the scope, budget, timeline and how we’ll judge the work.</small></p>
-      <p class="reveal"><span>03</span>Create<small>We design, write and build in stages. You see the work early enough to influence the direction.</small></p>
-      <p class="reveal"><span>04</span>Refine<small>We test the work, review your feedback and check the details against the agreed objectives.</small></p>
-      <p class="reveal"><span>05</span>Evolve<small>After delivery, we can review results with you and plan improvements as your needs change.</small></p>
+  <section class="agency-section paired paper process" id="process">
+    <div><p class="eyebrow">Our process</p>
+      <h2 class="display reveal">How we work with you.</h2><a class="line-link" href="/services/">Explore our services <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
     </div>
+    <ol class="step-list">
+      <li class="reveal">
+        <span class="eyebrow" aria-hidden="true">01</span>
+        <h3>Understand</h3><p>We look at how customers use your website, where they hesitate and which tasks take up your team’s time.</p>
+      </li>
+      <li class="reveal">
+        <span class="eyebrow" aria-hidden="true">02</span>
+        <h3>Define</h3><p>We turn those observations into a brief. You’ll know what’s included, what it costs and who will approve each stage.</p>
+      </li>
+      <li class="reveal">
+        <span class="eyebrow" aria-hidden="true">03</span>
+        <h3>Create</h3><p>We share early layouts, working pages or campaign drafts while there’s still time to change direction.</p>
+      </li>
+      <li class="reveal">
+        <span class="eyebrow" aria-hidden="true">04</span>
+        <h3>Refine</h3><p>We test the tasks that matter most, from sending an inquiry to completing a purchase. We review the results with you before launch.</p>
+      </li>
+      <li class="reveal">
+        <span class="eyebrow" aria-hidden="true">05</span>
+        <h3>Evolve</h3><p>If you need ongoing support, we review what customers do after launch and decide together which changes are worth making.</p>
+      </li>
+    </ol>
   </section>
-  <section class="about-colophon">
-    <div><p class="eyebrow">Collaboration</p><h2>Decisions<br>we share.</h2></div>
-    <div class="colophon-copy">
+  <section class="agency-section paired paper ruled" id="collaboration">
+    <div><p class="eyebrow">Working together</p><h2 class="display reveal">Built on collaboration.</h2></div>
+    <div class="copy">
       <p>You know your customers and the way your business runs. We explain the creative and technical choices, what each one costs and what it will take to maintain.</p>
-      <p>We agree on review points and responsibilities so everyone knows what needs a decision and what happens next.</p>
-      <p>Otherwhere is an interactive study of landscape, 3D objects and sound. You can pause the motion or turn on audio as you explore.</p>
-      <a class="line-link" href="/otherwhere/">Explore Otherwhere <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <p>At each review, we agree on what needs a decision, who will make it and what happens next.</p>
+      <a class="line-link" href="/#engagements">Ways to work together <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
     </div>
   </section>
-  <section class="notes-section paper">
-  <div class="notes-heading"><div><p class="eyebrow">Ways to work together</p><h2 class="reveal">The right level<br>of support.</h2></div><a class="line-link" href="/pricing/">View service options <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
-  <div class="notes-grid">
-    <a class="note-card reveal" href="/services/web-development/">
-      <div class="note-image"><img src="/assets/agency/signal.webp" alt="" width="1536" height="1024" loading="lazy"><span class="note-open"><i data-lucide="arrow-up-right" aria-hidden="true"></i></span></div>
-      <p class="note-meta">01 / Web Design &amp; Development</p><h3>Project work</h3><p class="note-deck">For a launch or a rebuild, we agree on the scope, timeline and deliverables before work begins.</p>
-    </a>
-    <a class="note-card reveal" href="/services/website-management/">
-      <div class="note-image"><img src="/assets/agency/relay.webp" alt="" width="1536" height="1024" loading="lazy"><span class="note-open"><i data-lucide="arrow-up-right" aria-hidden="true"></i></span></div>
-      <p class="note-meta">02 / Website Management</p><h3>Ongoing support</h3><p class="note-deck">Reserve time each month for website improvements, creative work or campaign management.</p>
-    </a>
-    <a class="note-card reveal" href="/services/ai-automation/">
-      <div class="note-image"><img src="/assets/agency/sequence.webp" alt="" width="1536" height="1024" loading="lazy"><span class="note-open"><i data-lucide="arrow-up-right" aria-hidden="true"></i></span></div>
-      <p class="note-meta">03 / AI &amp; Automation</p><h3>Specialized help</h3><p class="note-deck">Bring us a specific task, such as connecting two systems or adding a chatbot to your site.</p>
-    </a>
-  </div>
-</section>
-<footer class="site-footer">
-    <div class="footer-intro"><p class="eyebrow">Let’s talk about what’s next.</p>
-      <a class="line-link" href="/contact/">Start a conversation <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
-    <a href="/" class="footer-wordmark" aria-label="Kutello home">KUTELLO</a>
-    <div class="footer-bottom"><span>© KUTELLO 2026</span>
-      <nav aria-label="Footer"><a href="/services/">Services</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact</a>
-      <a class="back-top" href="#page-content">Back to top <i data-lucide="arrow-up" aria-hidden="true"></i></a></nav>
-      <span>CLEAR DIRECTION. LASTING VALUE.</span>
+  <aside class="paired paper study">
+    <p class="eyebrow">Interactive study</p>
+    <div><p>Otherwhere explores how landscape, 3D objects and sound can work together on the web.</p>
+      <a class="line-link" href="/otherwhere/">Explore Otherwhere <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+  </aside>
+<footer class="agency-footer">
+    <div class="paired footer-invite">
+      <h2 class="display">Let’s talk about what’s next.</h2>
+      <div class="copy">
+        <p>Tell us what you’re building or what you’d like to improve. We’ll help you decide where to start.</p>
+        <a class="line-link" href="/contact/">Start a conversation <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="paired footer-directory">
+      <a href="/" class="footer-wordmark" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="584" height="159"></a>
+      <div class="footer-links">
+        <nav aria-label="Agency"><p class="eyebrow">Agency</p><a href="/about/" data-nav="about">About</a>
+    <a href="/services/" data-nav="services">Services</a>
+    <a href="/pricing/" data-nav="pricing">Pricing</a>
+    <a href="/contact/" data-nav="contact">Contact</a></nav>
+        <nav aria-label="Service disciplines"><p class="eyebrow">Services</p>
+          <a href="/services/#digital">Digital Experiences</a>
+          <a href="/services/#marketing">Marketing &amp; Growth</a>
+          <a href="/services/#creative">Creative &amp; Content</a>
+          <a href="/services/#technology">Technology &amp; Automation</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-credit"><span>© Kutello 2026</span>
+      <a class="icon-link" href="#page-content">Back to top <i data-lucide="arrow-up" aria-hidden="true"></i></a>
     </div>
   </footer>
 </main>
-  <div class="global-controls"><button class="sound-control" id="sound" aria-pressed="false" aria-label="Turn ambient sound on"><i class="sound-icon sound-off-icon" data-lucide="volume-x" aria-hidden="true"></i><i class="sound-icon sound-on-icon" data-lucide="audio-lines" aria-hidden="true"></i><span id="sound-label">Sound off</span></button><span class="control-divider"></span><button id="motion" class="motion-control" aria-pressed="true" aria-label="Pause animated effects"><i data-lucide="sparkles" aria-hidden="true"></i><span id="motion-label">Motion on</span></button></div>
-  <div class="page-progress" aria-hidden="true"><i id="page-progress-fill"></i></div>
-  <div class="route-curtain" id="route-curtain" aria-hidden="true"><span>KUTELLO</span><span id="route-label">Kutello</span></div>
-  <p class="sr-only" id="announcement" aria-live="polite"></p>
+<div class="page-progress" aria-hidden="true"><i id="page-progress-fill"></i></div>
+<div class="route-curtain" id="route-curtain" aria-hidden="true"><span>KUTELLO</span><span id="route-label">Kutello</span></div>
+<p class="sr-only" id="announcement" aria-live="polite"></p>
 <dialog class="site-menu" id="site-menu" aria-labelledby="menu-title">
-  <div class="menu-head"><a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="145" height="39"></a><button id="menu-close" class="text-button">Close <i data-lucide="x" aria-hidden="true"></i></button></div>
+  <div class="menu-head"><a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="584" height="159"></a><button id="menu-close" class="text-button">Close <i data-lucide="x" aria-hidden="true"></i></button></div>
   <div class="menu-body">
     <div class="menu-intro"><p class="eyebrow">Kutello</p><h2 id="menu-title">Our<br>services.</h2><a class="line-link" href="/services/">Explore our services <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
     <nav class="menu-worlds" aria-label="Services and agency">

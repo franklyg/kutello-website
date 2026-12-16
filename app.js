@@ -190,15 +190,27 @@ function mountPage(){
 function updateScroll(){
   scrollFrame=0;
   const y=scrollY,vh=innerHeight,now=performance.now();
+  if(agency)document.body.classList.toggle('is-scrolled',y>40);
   state.speed=clamp((y-previousScroll)/Math.max(now-previousScrollTime,16),-6,6);previousScroll=y;previousScrollTime=now;
   scrollPositions.set(currentUrl,y);
   const total=document.documentElement.scrollHeight-vh;
   $('#page-progress-fill').style.transform=`scaleX(${total>0?clamp(y/total):0})`;
   state.atlas=main.dataset.page==='atlas'&&innerWidth>600;
   if(passage){
-    const rect=passage.getBoundingClientRect();const p=clamp(-rect.top/Math.max(rect.height-vh,1));
+    const rect=passage.getBoundingClientRect();
+    const p=agency ? clamp((vh*.65-rect.top)/(vh*.65)) : clamp(-rect.top/Math.max(rect.height-vh,1));
     state.scroll=p;
-    wordSpans.forEach((word,i)=>word.style.setProperty('--word-opacity',state.motion?String(.22+.78*clamp((p*1.6-i/Math.max(wordSpans.length,1)) * 3.5)): '1'));
+    let reveal=p;
+    if(agency){
+      const entry=state.motion ? clamp((vh-rect.top)/(vh*.5)) : 1;
+      passage.style.setProperty('--agency-fade',String(entry*entry*(3-2*entry)));
+      // Bring the heading into focus as the backdrop darkens, ahead of the camera movement.
+      reveal=clamp((entry-.35)/.8);
+    }
+    wordSpans.forEach((word,i)=>{
+      const progress=clamp((reveal*1.6-i/wordSpans.length)*3.5);
+      word.style.setProperty('--word-opacity',state.motion ? String(.22+.78*progress) : '1');
+    });
   }
   if(main.dataset.page==='home'){
     const hero=$('[data-home-hero]'),copy=$('#hero-copy');

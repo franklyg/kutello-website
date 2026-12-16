@@ -15,9 +15,10 @@
   <link rel="preload" as="image" href="/assets/agency/signal.webp" media="not all and (max-aspect-ratio: 1/1)" fetchpriority="high">
   <link rel="preload" as="image" href="/assets/agency/portrait/signal.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/editorial.css">
+  <link rel="stylesheet" href="/editorial.css?v=87b9e6f736">
+  <link rel="stylesheet" href="/agency.css?v=c48abff331">
   <script src="/vendor/lucide.min.js" defer></script>
-  <script type="module" src="/app.js"></script>
+  <script type="module" src="/app.js?v=67728b2ab7"></script>
 </head>
 <body data-page="pricing" data-world="0" data-site="kutello">
 <a class="skip-link" href="#page-content">Skip to content</a>
@@ -29,19 +30,23 @@
   <canvas id="world-canvas"></canvas><div class="landscape-shade"></div>
 </div>
 <div class="grain" aria-hidden="true"></div>
-<header class="masthead"><a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="145" height="39"></a>
-  <span class="masthead-caption">CREATIVE. DIGITAL. TECHNOLOGY.</span>
-  <nav class="header-nav" aria-label="Main navigation"><a href="/services/" data-nav="services">Services <span class="nav-count">04</span></a>
-    <a href="/about/" data-nav="about">About</a><a href="/contact/" data-nav="contact">Contact</a>
-    <button id="menu-open" class="menu-toggle" aria-haspopup="dialog" aria-label="Open navigation"><span></span><span></span></button>
-  </nav>
+<header class="masthead">
+  <a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="584" height="159"></a>
+  <nav class="header-nav" aria-label="Main navigation"><a href="/about/" data-nav="about">About</a>
+    <a href="/services/" data-nav="services">Services</a>
+    <a href="/pricing/" data-nav="pricing">Pricing</a>
+    <a href="/contact/" data-nav="contact">Contact</a></nav>
+  <div class="global-controls"><button class="sound-control" id="sound" aria-pressed="false" aria-label="Turn ambient sound on"><i class="sound-icon sound-off-icon" data-lucide="volume-x" aria-hidden="true"></i><i class="sound-icon sound-on-icon" data-lucide="audio-lines" aria-hidden="true"></i><span id="sound-label">Sound off</span></button><span class="control-divider"></span><button id="motion" class="motion-control" aria-pressed="true" aria-label="Pause animated effects"><i data-lucide="sparkles" aria-hidden="true"></i><span id="motion-label">Motion on</span></button></div>
+  <button id="menu-open" class="menu-toggle" aria-haspopup="dialog" aria-label="Open navigation"><span></span><span></span></button>
 </header>
 <main id="page-content" tabindex="-1" data-page="pricing" data-world="0" data-site="kutello">
-<section class="journal-hero paper"><p class="eyebrow">Kutello / Service options</p><h1>Pricing.</h1>
-    <div><span><a class="line-link" href="/services/">Explore our services <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></span><p>All prices are in Canadian dollars, excluding applicable taxes. A plus sign indicates a starting price.</p></div>
-    <a class="scroll-mark icon-link" href="#packages">COMPARE PACKAGES <i data-lucide="arrow-down" aria-hidden="true"></i></a></section>
-  <section class="notes-section paper pricing" id="packages">
-    <div class="notes-heading"><div><p class="eyebrow">01 / Compare services</p><h2 class="reveal">Packages.</h2></div></div>
+<header class="journal-hero paired paper">
+    <div class="title-block"><div class="eyebrow">Service options</div><h1>Pricing.</h1></div>
+    <div class="copy"><p>All prices are in Canadian dollars, excluding applicable taxes. A plus sign indicates a starting price. Select a service to review what each option includes.</p><div class="hero-actions"><a class="scroll-mark icon-link" href="#packages">Compare packages <i data-lucide="arrow-down" aria-hidden="true"></i></a><a class="scroll-mark icon-link" href="#rates">Individual rates <i data-lucide="arrow-down" aria-hidden="true"></i></a></div></div>
+  </header>
+  <section class="agency-section paper pricing ruled" id="packages">
+    <div class="price-heading"><div><p class="eyebrow">01 / Compare services</p><h2 class="display reveal">Packages.</h2></div>
+      <a class="line-link" href="/services/">Explore our services <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
     <table class="rates comparison">
       <caption class="sr-only">Service packages and prices in Canadian dollars before tax</caption>
       <thead><tr><th scope="col">Service</th><th scope="col">Basic</th><th scope="col">Advanced</th><th scope="col">Premium</th></tr></thead>
@@ -53,16 +58,9 @@
 <tr><th scope="row"><a href="/services/paid-media/">Paid Media</a></th><td data-tier="Basic">$750/mo<small>Google or Meta</small></td><td data-tier="Advanced">$1,500/mo<small>Google and Meta</small></td><td data-tier="Premium">$2,500+/mo<small>Full management of both</small></td></tr>
 <tr><th scope="row"><a href="/services/video-production/">Video Production</a></th><td data-tier="Basic">$2,000<small>4 videos</small></td><td data-tier="Advanced">$3,500<small>8 videos</small></td><td data-tier="Premium">$5,000<small>12 videos</small></td></tr></tbody>
     </table>
-    <div class="article-body">
-      <section><h3>Project fees</h3><p>We confirm the fee once we agree on scope. We ask for a 50% deposit, 25% when you approve the design or implementation and the remaining 25% before launch. Timing depends on complexity, content, feedback and approvals.</p></section>
-      <section><h3>Monthly services</h3><p>Campaign counts and allocated service hours are per month. Monthly retainers start with a three-month commitment. We bill each month in advance. Unused hours and deliverables do not carry over.</p></section>
-      <section><h3>Advertising budgets</h3><p>You pay Google or Meta directly for advertising. Our management fees are separate. Premium management costs $2,500 per month or 15% of monthly advertising spend, whichever is greater.</p></section>
-      <section><h3>Video bundles</h3><p>Short-form video prices are per bundle. We quote brand hero videos separately, starting at $1,500 for pre-production and one filming day. We bill post-production separately at $50/hour for the editing time required. Each bundle includes pre-production, high-end standard editing, colour grading, captions and royalty-free music. Each finished video runs 30–90 seconds. We confirm filming locations, shoot days and delivery schedules during scoping.</p></section>
-      <section><h3>Separate costs</h3><p>You pay for hosting, domains, themes, apps, subscriptions and licences separately. We quote copywriting, photography, video and branding separately unless included in the scope. Additional revisions and work outside the agreed scope carry extra fees.</p></section>
-    </div>
   </section>
-  <section class="behind-world paper">
-    <div><p class="eyebrow">02 / Standalone services</p><h2 class="reveal">Individual<br>rates.</h2></div>
+  <section class="agency-section paper paired pricing ruled" id="rates">
+    <div><p class="eyebrow">02 / Standalone services</p><h2 class="display reveal">Individual rates.</h2></div>
     <table class="rates">
   <caption class="sr-only">Standalone service rates in Canadian dollars before tax</caption>
   <thead><tr><th scope="col">Service</th><th scope="col">Rate</th></tr></thead>
@@ -77,23 +75,49 @@
 <tr><th scope="row"><a href="/services/ai-automation/">AI chatbot integration</a></th><td>$1,500</td></tr></tbody>
 </table>
   </section>
-<footer class="site-footer">
-    <div class="footer-intro"><p class="eyebrow">Let’s talk about what’s next.</p>
-      <a class="line-link" href="/contact/">Start a conversation <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
-    <a href="/" class="footer-wordmark" aria-label="Kutello home">KUTELLO</a>
-    <div class="footer-bottom"><span>© KUTELLO 2026</span>
-      <nav aria-label="Footer"><a href="/services/">Services</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact</a>
-      <a class="back-top" href="#page-content">Back to top <i data-lucide="arrow-up" aria-hidden="true"></i></a></nav>
-      <span>CLEAR DIRECTION. LASTING VALUE.</span>
+  <section class="agency-section paper paired pricing ruled" id="terms">
+    <div><p class="eyebrow">03 / Terms</p><h2 class="display reveal">Planning your budget.</h2></div>
+    <div class="terms-list">
+      <section><h3>Project fees</h3><p>We confirm the fee once we agree on scope. We ask for a 50% deposit, 25% when you approve the design or implementation and the remaining 25% before launch. Timing depends on complexity, content, feedback and approvals.</p></section>
+      <section><h3>Monthly services</h3><p>Campaign counts and allocated service hours are per month. Monthly retainers start with a three-month commitment. We bill each month in advance. Unused hours and deliverables do not carry over.</p></section>
+      <section><h3>Advertising budgets</h3><p>You pay Google or Meta directly for advertising. Our management fees are separate. Premium management costs $2,500 per month or 15% of monthly advertising spend, whichever is greater.</p></section>
+      <section><h3>Video bundles</h3><p>Short-form video prices are per bundle. We quote brand hero videos separately, starting at $1,500 for pre-production and one filming day. We bill post-production separately at $50/hour for the editing time required. Each bundle includes pre-production, high-end standard editing, colour grading, captions and royalty-free music. Each finished video runs 30–90 seconds. We confirm filming locations, shoot days and delivery schedules during scoping.</p></section>
+      <section><h3>Separate costs</h3><p>You pay for hosting, domains, themes, apps, subscriptions and licences separately. We quote copywriting, photography, video and branding separately unless included in the scope. Additional revisions and work outside the agreed scope carry extra fees.</p></section>
+    </div>
+  </section>
+<footer class="agency-footer">
+    <div class="paired footer-invite">
+      <h2 class="display">Let’s talk about what’s next.</h2>
+      <div class="copy">
+        <p>Tell us what you’re building or what you’d like to improve. We’ll help you decide where to start.</p>
+        <a class="line-link" href="/contact/">Start a conversation <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="paired footer-directory">
+      <a href="/" class="footer-wordmark" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="584" height="159"></a>
+      <div class="footer-links">
+        <nav aria-label="Agency"><p class="eyebrow">Agency</p><a href="/about/" data-nav="about">About</a>
+    <a href="/services/" data-nav="services">Services</a>
+    <a href="/pricing/" data-nav="pricing">Pricing</a>
+    <a href="/contact/" data-nav="contact">Contact</a></nav>
+        <nav aria-label="Service disciplines"><p class="eyebrow">Services</p>
+          <a href="/services/#digital">Digital Experiences</a>
+          <a href="/services/#marketing">Marketing &amp; Growth</a>
+          <a href="/services/#creative">Creative &amp; Content</a>
+          <a href="/services/#technology">Technology &amp; Automation</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-credit"><span>© Kutello 2026</span>
+      <a class="icon-link" href="#page-content">Back to top <i data-lucide="arrow-up" aria-hidden="true"></i></a>
     </div>
   </footer>
 </main>
-  <div class="global-controls"><button class="sound-control" id="sound" aria-pressed="false" aria-label="Turn ambient sound on"><i class="sound-icon sound-off-icon" data-lucide="volume-x" aria-hidden="true"></i><i class="sound-icon sound-on-icon" data-lucide="audio-lines" aria-hidden="true"></i><span id="sound-label">Sound off</span></button><span class="control-divider"></span><button id="motion" class="motion-control" aria-pressed="true" aria-label="Pause animated effects"><i data-lucide="sparkles" aria-hidden="true"></i><span id="motion-label">Motion on</span></button></div>
-  <div class="page-progress" aria-hidden="true"><i id="page-progress-fill"></i></div>
-  <div class="route-curtain" id="route-curtain" aria-hidden="true"><span>KUTELLO</span><span id="route-label">Kutello</span></div>
-  <p class="sr-only" id="announcement" aria-live="polite"></p>
+<div class="page-progress" aria-hidden="true"><i id="page-progress-fill"></i></div>
+<div class="route-curtain" id="route-curtain" aria-hidden="true"><span>KUTELLO</span><span id="route-label">Kutello</span></div>
+<p class="sr-only" id="announcement" aria-live="polite"></p>
 <dialog class="site-menu" id="site-menu" aria-labelledby="menu-title">
-  <div class="menu-head"><a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="145" height="39"></a><button id="menu-close" class="text-button">Close <i data-lucide="x" aria-hidden="true"></i></button></div>
+  <div class="menu-head"><a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="584" height="159"></a><button id="menu-close" class="text-button">Close <i data-lucide="x" aria-hidden="true"></i></button></div>
   <div class="menu-body">
     <div class="menu-intro"><p class="eyebrow">Kutello</p><h2 id="menu-title">Our<br>services.</h2><a class="line-link" href="/services/">Explore our services <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
     <nav class="menu-worlds" aria-label="Services and agency">

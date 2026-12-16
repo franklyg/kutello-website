@@ -8,14 +8,14 @@ The built-in image generation tool produced eight 1536 × 1024 landscapes and th
 
 | File | Placement |
 | --- | --- |
-| [signal.webp](assets/agency/signal.webp) | Agency slide, project work, E-commerce & Shopify |
-| [relay.webp](assets/agency/relay.webp) | Services slide, ongoing support, Email Marketing |
-| [sequence.webp](assets/agency/sequence.webp) | Approach slide, specialized help, Design & Creative |
+| [signal.webp](assets/agency/signal.webp) | Agency slide, E-commerce & Shopify |
+| [relay.webp](assets/agency/relay.webp) | Services slide, Email Marketing |
+| [sequence.webp](assets/agency/sequence.webp) | Approach slide, Design & Creative |
 | [portal.webp](assets/agency/portal.webp) | Digital Experiences, Web Design & Development, About |
 | [broadcast.webp](assets/agency/broadcast.webp) | Marketing & Growth, Paid Media |
 | [aperture.webp](assets/agency/aperture.webp) | Creative & Content, Video Production |
 | [conduit.webp](assets/agency/conduit.webp) | Technology & Automation, AI & Automation |
-| [span.webp](assets/agency/span.webp) | Shared plan feature, Website Management |
+| [span.webp](assets/agency/span.webp) | Why Kutello partnership feature, Website Management |
 
 ## Generation prompts
 

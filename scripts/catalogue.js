@@ -8,22 +8,22 @@ export const retainerTerms = 'Monthly retainers start with a three-month commitm
 export const disciplines = [
   {
     id: 'digital', name: 'Digital Experiences', image: 'portal', scene: 0,
-    label: 'Web & commerce',
+    label: 'Web design, Shopify & website management',
     description: 'We design and build websites and Shopify stores around the tasks your customers need to complete. We also help your team keep the site current after launch.'
   },
   {
     id: 'marketing', name: 'Marketing & Growth', image: 'broadcast', scene: 1,
-    label: 'Email & paid media',
+    label: 'Email marketing & paid media',
     description: 'We plan campaigns around a specific audience and action. We use results from email, Google Ads and Meta Ads to refine the message and improve conversion.'
   },
   {
     id: 'creative', name: 'Creative & Content', image: 'aperture', scene: 2,
-    label: 'Design & video',
+    label: 'Design, campaign creative & video production',
     description: 'We carry your visual identity from a product interface to a campaign. Our work includes graphic design, digital advertising creative and video production.'
   },
   {
     id: 'technology', name: 'Technology & Automation', image: 'conduit', scene: 0,
-    label: 'AI & integrations',
+    label: 'AI, workflow automation & integrations',
     description: 'We identify where your team repeats work or loses information between tools. We advise on technical options and build integrations, business tools and custom web applications.'
   }
 ];

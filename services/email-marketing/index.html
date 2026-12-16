@@ -15,9 +15,10 @@
   <link rel="preload" as="image" href="/assets/agency/relay.webp" media="not all and (max-aspect-ratio: 1/1)" fetchpriority="high">
   <link rel="preload" as="image" href="/assets/agency/portrait/relay.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/editorial.css">
+  <link rel="stylesheet" href="/editorial.css?v=87b9e6f736">
+  <link rel="stylesheet" href="/agency.css?v=c48abff331">
   <script src="/vendor/lucide.min.js" defer></script>
-  <script type="module" src="/app.js"></script>
+  <script type="module" src="/app.js?v=67728b2ab7"></script>
 </head>
 <body data-page="services" data-world="1" data-site="kutello">
 <a class="skip-link" href="#page-content">Skip to content</a>
@@ -29,29 +30,31 @@
   <canvas id="world-canvas"></canvas><div class="landscape-shade"></div>
 </div>
 <div class="grain" aria-hidden="true"></div>
-<header class="masthead"><a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="145" height="39"></a>
-  <span class="masthead-caption">CREATIVE. DIGITAL. TECHNOLOGY.</span>
-  <nav class="header-nav" aria-label="Main navigation"><a href="/services/" data-nav="services">Services <span class="nav-count">04</span></a>
-    <a href="/about/" data-nav="about">About</a><a href="/contact/" data-nav="contact">Contact</a>
-    <button id="menu-open" class="menu-toggle" aria-haspopup="dialog" aria-label="Open navigation"><span></span><span></span></button>
-  </nav>
+<header class="masthead">
+  <a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="584" height="159"></a>
+  <nav class="header-nav" aria-label="Main navigation"><a href="/about/" data-nav="about">About</a>
+    <a href="/services/" data-nav="services">Services</a>
+    <a href="/pricing/" data-nav="pricing">Pricing</a>
+    <a href="/contact/" data-nav="contact">Contact</a></nav>
+  <div class="global-controls"><button class="sound-control" id="sound" aria-pressed="false" aria-label="Turn ambient sound on"><i class="sound-icon sound-off-icon" data-lucide="volume-x" aria-hidden="true"></i><i class="sound-icon sound-on-icon" data-lucide="audio-lines" aria-hidden="true"></i><span id="sound-label">Sound off</span></button><span class="control-divider"></span><button id="motion" class="motion-control" aria-pressed="true" aria-label="Pause animated effects"><i data-lucide="sparkles" aria-hidden="true"></i><span id="motion-label">Motion on</span></button></div>
+  <button id="menu-open" class="menu-toggle" aria-haspopup="dialog" aria-label="Open navigation"><span></span><span></span></button>
 </header>
 <main id="page-content" tabindex="-1" data-page="services" data-world="1" data-site="kutello">
 <article class="paper">
-      <header class="article-heading">
-        <a class="icon-link" href="/services/#marketing">Marketing &amp; Growth <i data-lucide="arrow-left" aria-hidden="true"></i></a>
-        <p class="eyebrow">Email Marketing</p>
-        <h1><span class="sr-only">Email Marketing. </span>Email with a clear purpose.</h1><p class="article-deck">We plan, write, design and deliver email campaigns that give customers a reason to stay in touch, from a first welcome to a timely product update.</p>
-      </header>
+      <header class="journal-hero paired paper">
+    <div class="title-block"><div class="eyebrow"><a class="icon-link" href="/services/#marketing">Marketing &amp; Growth <i data-lucide="arrow-left" aria-hidden="true"></i></a></div><h1>Email Marketing</h1></div>
+    <div class="copy"><p>We plan, write, design and deliver email campaigns that give customers a reason to stay in touch, from a first welcome to a timely product update.</p><div class="hero-actions"><a class="scroll-mark icon-link" href="#options">View service options <i data-lucide="arrow-down" aria-hidden="true"></i></a></div></div>
+  </header>
       <figure class="article-image"><img src="/assets/agency/relay.webp" alt="A silver radio telescope on a concrete base in a tidal inlet" width="1536" height="1024" loading="lazy"></figure>
       <div class="article-layout">
-        <aside><p class="eyebrow">Email Marketing</p><p>All prices are in Canadian dollars, excluding applicable taxes.</p>
+        <aside><p class="eyebrow">Email Marketing</p><p class="service-promise">Email with a clear purpose.</p>
           <a class="line-link" href="/contact/">Discuss your project <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
         </aside>
         <div class="article-body">
           <section><h2>Timing and audience</h2><p>We review your audience and agree on a monthly calendar. We decide which messages need a scheduled campaign and where an automated sequence, such as a welcome series, makes sense.</p></section>
           <section><h2>What we deliver</h2><p>We prepare copy and layouts for review, set up the emails and test links before sending. We look at clicks and the actions people take afterwards to guide the next campaign.</p></section>
-          <section><h2>Service options</h2><p>Choose a monthly campaign volume that fits your publishing schedule. We confirm automation requirements when we plan the work.</p>
+          <section id="options"><h2>Service options</h2><p>Choose a monthly campaign volume that fits your publishing schedule. We confirm automation requirements when we plan the work.</p>
+            <p class="currency">All prices are in Canadian dollars, excluding applicable taxes.</p>
             
     <table class="rates">
       <caption>Email Marketing</caption>
@@ -82,23 +85,39 @@
         </div>
       </div>
     </article>
-<footer class="site-footer">
-    <div class="footer-intro"><p class="eyebrow">Let’s talk about what’s next.</p>
-      <a class="line-link" href="/contact/">Start a conversation <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
-    <a href="/" class="footer-wordmark" aria-label="Kutello home">KUTELLO</a>
-    <div class="footer-bottom"><span>© KUTELLO 2026</span>
-      <nav aria-label="Footer"><a href="/services/">Services</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact</a>
-      <a class="back-top" href="#page-content">Back to top <i data-lucide="arrow-up" aria-hidden="true"></i></a></nav>
-      <span>CLEAR DIRECTION. LASTING VALUE.</span>
+<footer class="agency-footer">
+    <div class="paired footer-invite">
+      <h2 class="display">Let’s talk about what’s next.</h2>
+      <div class="copy">
+        <p>Tell us what you’re building or what you’d like to improve. We’ll help you decide where to start.</p>
+        <a class="line-link" href="/contact/">Start a conversation <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="paired footer-directory">
+      <a href="/" class="footer-wordmark" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="584" height="159"></a>
+      <div class="footer-links">
+        <nav aria-label="Agency"><p class="eyebrow">Agency</p><a href="/about/" data-nav="about">About</a>
+    <a href="/services/" data-nav="services">Services</a>
+    <a href="/pricing/" data-nav="pricing">Pricing</a>
+    <a href="/contact/" data-nav="contact">Contact</a></nav>
+        <nav aria-label="Service disciplines"><p class="eyebrow">Services</p>
+          <a href="/services/#digital">Digital Experiences</a>
+          <a href="/services/#marketing">Marketing &amp; Growth</a>
+          <a href="/services/#creative">Creative &amp; Content</a>
+          <a href="/services/#technology">Technology &amp; Automation</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-credit"><span>© Kutello 2026</span>
+      <a class="icon-link" href="#page-content">Back to top <i data-lucide="arrow-up" aria-hidden="true"></i></a>
     </div>
   </footer>
 </main>
-  <div class="global-controls"><button class="sound-control" id="sound" aria-pressed="false" aria-label="Turn ambient sound on"><i class="sound-icon sound-off-icon" data-lucide="volume-x" aria-hidden="true"></i><i class="sound-icon sound-on-icon" data-lucide="audio-lines" aria-hidden="true"></i><span id="sound-label">Sound off</span></button><span class="control-divider"></span><button id="motion" class="motion-control" aria-pressed="true" aria-label="Pause animated effects"><i data-lucide="sparkles" aria-hidden="true"></i><span id="motion-label">Motion on</span></button></div>
-  <div class="page-progress" aria-hidden="true"><i id="page-progress-fill"></i></div>
-  <div class="route-curtain" id="route-curtain" aria-hidden="true"><span>KUTELLO</span><span id="route-label">Kutello</span></div>
-  <p class="sr-only" id="announcement" aria-live="polite"></p>
+<div class="page-progress" aria-hidden="true"><i id="page-progress-fill"></i></div>
+<div class="route-curtain" id="route-curtain" aria-hidden="true"><span>KUTELLO</span><span id="route-label">Kutello</span></div>
+<p class="sr-only" id="announcement" aria-live="polite"></p>
 <dialog class="site-menu" id="site-menu" aria-labelledby="menu-title">
-  <div class="menu-head"><a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="145" height="39"></a><button id="menu-close" class="text-button">Close <i data-lucide="x" aria-hidden="true"></i></button></div>
+  <div class="menu-head"><a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="584" height="159"></a><button id="menu-close" class="text-button">Close <i data-lucide="x" aria-hidden="true"></i></button></div>
   <div class="menu-body">
     <div class="menu-intro"><p class="eyebrow">Kutello</p><h2 id="menu-title">Our<br>services.</h2><a class="line-link" href="/services/">Explore our services <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
     <nav class="menu-worlds" aria-label="Services and agency">

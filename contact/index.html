@@ -15,9 +15,10 @@
   <link rel="preload" as="image" href="/assets/agency/sequence.webp" media="not all and (max-aspect-ratio: 1/1)" fetchpriority="high">
   <link rel="preload" as="image" href="/assets/agency/portrait/sequence.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/editorial.css">
+  <link rel="stylesheet" href="/editorial.css?v=87b9e6f736">
+  <link rel="stylesheet" href="/agency.css?v=c48abff331">
   <script src="/vendor/lucide.min.js" defer></script>
-  <script type="module" src="/app.js"></script>
+  <script type="module" src="/app.js?v=67728b2ab7"></script>
 </head>
 <body data-page="contact" data-world="2" data-site="kutello">
 <a class="skip-link" href="#page-content">Skip to content</a>
@@ -29,55 +30,75 @@
   <canvas id="world-canvas"></canvas><div class="landscape-shade"></div>
 </div>
 <div class="grain" aria-hidden="true"></div>
-<header class="masthead"><a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="145" height="39"></a>
-  <span class="masthead-caption">CREATIVE. DIGITAL. TECHNOLOGY.</span>
-  <nav class="header-nav" aria-label="Main navigation"><a href="/services/" data-nav="services">Services <span class="nav-count">04</span></a>
-    <a href="/about/" data-nav="about">About</a><a href="/contact/" data-nav="contact">Contact</a>
-    <button id="menu-open" class="menu-toggle" aria-haspopup="dialog" aria-label="Open navigation"><span></span><span></span></button>
-  </nav>
+<header class="masthead">
+  <a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="584" height="159"></a>
+  <nav class="header-nav" aria-label="Main navigation"><a href="/about/" data-nav="about">About</a>
+    <a href="/services/" data-nav="services">Services</a>
+    <a href="/pricing/" data-nav="pricing">Pricing</a>
+    <a href="/contact/" data-nav="contact">Contact</a></nav>
+  <div class="global-controls"><button class="sound-control" id="sound" aria-pressed="false" aria-label="Turn ambient sound on"><i class="sound-icon sound-off-icon" data-lucide="volume-x" aria-hidden="true"></i><i class="sound-icon sound-on-icon" data-lucide="audio-lines" aria-hidden="true"></i><span id="sound-label">Sound off</span></button><span class="control-divider"></span><button id="motion" class="motion-control" aria-pressed="true" aria-label="Pause animated effects"><i data-lucide="sparkles" aria-hidden="true"></i><span id="motion-label">Motion on</span></button></div>
+  <button id="menu-open" class="menu-toggle" aria-haspopup="dialog" aria-label="Open navigation"><span></span><span></span></button>
 </header>
 <main id="page-content" tabindex="-1" data-page="contact" data-world="2" data-site="kutello">
-<section class="journal-hero paper"><p class="eyebrow">Kutello / Contact</p><h1>Tell us what you<br>have in mind.</h1>
-    <div><span><a class="contact-email" href="mailto:KutelloMarketingSolutions@protonmail.com">KutelloMarketingSolutions@protonmail.com</a></span><p>Tell us about your business and where you need support. We’ll review your inquiry and discuss next steps with you.</p></div>
-    <a class="scroll-mark icon-link" href="#project">PREPARE AN INQUIRY <i data-lucide="arrow-down" aria-hidden="true"></i></a></section>
-  <section class="behind-world paper" id="project">
-    <div><p class="eyebrow">Project inquiry</p><h2 class="reveal">Start a<br>conversation.</h2></div>
-    <div class="material-sheet">
+<header class="journal-hero paired paper">
+    <div class="title-block"><div class="eyebrow">Contact Kutello</div><h1>Tell us what you have in mind.</h1></div>
+    <div class="copy"><p>Share a little about your business, what you’re working towards and where you could use support. We’ll review your inquiry and discuss the next steps with you.</p><div class="hero-actions"><a class="contact-email" href="mailto:KutelloMarketingSolutions@protonmail.com">KutelloMarketingSolutions@protonmail.com</a></div></div>
+  </header>
+  <section class="agency-section paired paper ruled" id="project">
+    <div>
+      <p class="eyebrow">Project inquiry</p>
+      <h2 class="display reveal">Start a conversation.</h2>
       <p id="draft-help">Email us directly or use these optional fields to prepare a draft. Review and send it in your email app.</p>
-      <form id="inquiry" aria-describedby="draft-help" method="post" action="mailto:KutelloMarketingSolutions@protonmail.com" enctype="text/plain">
-        <label>Name<input name="Name" autocomplete="name" maxlength="80"></label>
-        <label>Company<input name="Company" autocomplete="organization" maxlength="100"></label>
-        <label>Email address<input name="Email" type="email" autocomplete="email" maxlength="120"></label>
-        <label>Website URL<input name="Website" type="url" autocomplete="url" maxlength="180"></label>
-        <label>Service of interest<select name="Service"><option value="">Open to suggestions</option>
-          <option>Web Design &amp; Development</option><option>E-commerce &amp; Shopify</option><option>Website Management</option><option>Email Marketing</option><option>Paid Media</option><option>Design &amp; Creative</option><option>Video Production</option><option>AI &amp; Automation</option>
-          <option>Website Maintenance</option><option>Multiple services</option>
-        </select></label>
-        <label>Project details<textarea name="Project" rows="5" maxlength="800"></textarea></label>
-        <label>Estimated budget (CAD)<input name="Budget" maxlength="80"></label>
-        <label>Preferred timeline<input name="Timeline" maxlength="80"></label>
-        <button type="submit" class="line-link">Open email draft <i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
-        <p role="status"></p>
-      </form>
     </div>
+    <form id="inquiry" aria-describedby="draft-help" method="post" action="mailto:KutelloMarketingSolutions@protonmail.com" enctype="text/plain">
+      <label>Name<input name="Name" autocomplete="name" maxlength="80"></label>
+      <label>Company<input name="Company" autocomplete="organization" maxlength="100"></label>
+      <label>Email address<input name="Email" type="email" autocomplete="email" maxlength="120"></label>
+      <label>Website URL<input name="Website" type="url" autocomplete="url" maxlength="180"></label>
+      <label class="full">Service of interest<select name="Service"><option value="">Open to suggestions</option>
+        <option>Web Design &amp; Development</option><option>E-commerce &amp; Shopify</option><option>Website Management</option><option>Email Marketing</option><option>Paid Media</option><option>Design &amp; Creative</option><option>Video Production</option><option>AI &amp; Automation</option>
+        <option>Website Maintenance</option><option>Multiple services</option>
+      </select></label>
+      <label class="full">Project details<textarea name="Project" rows="4" maxlength="800"></textarea></label>
+      <label>Estimated budget (CAD)<input name="Budget" maxlength="80"></label>
+      <label>Preferred timeline<input name="Timeline" maxlength="80"></label>
+      <button type="submit" class="line-link">Open email draft <i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
+      <p class="full" role="status"></p>
+    </form>
   </section>
-<footer class="site-footer">
-    <div class="footer-intro"><p class="eyebrow">Planning your budget</p>
-      <a class="line-link" href="/pricing/">View service options <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
-    <a href="/" class="footer-wordmark" aria-label="Kutello home">KUTELLO</a>
-    <div class="footer-bottom"><span>© KUTELLO 2026</span>
-      <nav aria-label="Footer"><a href="/services/">Services</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact</a>
-      <a class="back-top" href="#page-content">Back to top <i data-lucide="arrow-up" aria-hidden="true"></i></a></nav>
-      <span>CLEAR DIRECTION. LASTING VALUE.</span>
+<footer class="agency-footer">
+    <div class="paired footer-invite">
+      <h2 class="display">Planning your budget?</h2>
+      <div class="copy">
+        <p>Compare project fees, monthly support and individual rates as you decide what to include in your project.</p>
+        <a class="line-link" href="/pricing/">View service options <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="paired footer-directory">
+      <a href="/" class="footer-wordmark" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="584" height="159"></a>
+      <div class="footer-links">
+        <nav aria-label="Agency"><p class="eyebrow">Agency</p><a href="/about/" data-nav="about">About</a>
+    <a href="/services/" data-nav="services">Services</a>
+    <a href="/pricing/" data-nav="pricing">Pricing</a>
+    <a href="/contact/" data-nav="contact">Contact</a></nav>
+        <nav aria-label="Service disciplines"><p class="eyebrow">Services</p>
+          <a href="/services/#digital">Digital Experiences</a>
+          <a href="/services/#marketing">Marketing &amp; Growth</a>
+          <a href="/services/#creative">Creative &amp; Content</a>
+          <a href="/services/#technology">Technology &amp; Automation</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-credit"><span>© Kutello 2026</span>
+      <a class="icon-link" href="#page-content">Back to top <i data-lucide="arrow-up" aria-hidden="true"></i></a>
     </div>
   </footer>
 </main>
-  <div class="global-controls"><button class="sound-control" id="sound" aria-pressed="false" aria-label="Turn ambient sound on"><i class="sound-icon sound-off-icon" data-lucide="volume-x" aria-hidden="true"></i><i class="sound-icon sound-on-icon" data-lucide="audio-lines" aria-hidden="true"></i><span id="sound-label">Sound off</span></button><span class="control-divider"></span><button id="motion" class="motion-control" aria-pressed="true" aria-label="Pause animated effects"><i data-lucide="sparkles" aria-hidden="true"></i><span id="motion-label">Motion on</span></button></div>
-  <div class="page-progress" aria-hidden="true"><i id="page-progress-fill"></i></div>
-  <div class="route-curtain" id="route-curtain" aria-hidden="true"><span>KUTELLO</span><span id="route-label">Kutello</span></div>
-  <p class="sr-only" id="announcement" aria-live="polite"></p>
+<div class="page-progress" aria-hidden="true"><i id="page-progress-fill"></i></div>
+<div class="route-curtain" id="route-curtain" aria-hidden="true"><span>KUTELLO</span><span id="route-label">Kutello</span></div>
+<p class="sr-only" id="announcement" aria-live="polite"></p>
 <dialog class="site-menu" id="site-menu" aria-labelledby="menu-title">
-  <div class="menu-head"><a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="145" height="39"></a><button id="menu-close" class="text-button">Close <i data-lucide="x" aria-hidden="true"></i></button></div>
+  <div class="menu-head"><a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="584" height="159"></a><button id="menu-close" class="text-button">Close <i data-lucide="x" aria-hidden="true"></i></button></div>
   <div class="menu-body">
     <div class="menu-intro"><p class="eyebrow">Kutello</p><h2 id="menu-title">Our<br>services.</h2><a class="line-link" href="/services/">Explore our services <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
     <nav class="menu-worlds" aria-label="Services and agency">
