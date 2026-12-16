@@ -39,11 +39,70 @@ body[data-page="home"]:not(.is-scrolled) .wordmark img, .site-menu .wordmark img
 .footer-wordmark img { filter:invert(1) }
 .header-nav { gap:clamp(18px,2.3vw,45px) }
 .menu-toggle { margin-right:-5px }
-.route-curtain > img {
+
+/* Layered page wipe: brand slates lead, paper curtain finishes. */
+.route-curtain,
+.route-curtain.is-covering,
+.route-curtain.is-leaving {
+  background: transparent;
+  color: inherit;
+  transform: none !important;
+  transition: none !important;
+  display: block;
+  pointer-events: none;
+}
+.route-curtain.is-covering,
+.route-curtain.is-leaving { pointer-events: all }
+.route-slate {
+  --route-stagger: 85ms;
+  --route-delay: calc(var(--i) * var(--route-stagger));
+  --route-leave: calc(var(--i) * var(--route-stagger));
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: translateY(105%);
+  transition: transform .7s var(--ease);
+  transition-delay: 0ms;
+  will-change: transform;
+}
+.route-slate:nth-child(1) { background: #e8eff0; z-index: 1 }
+.route-slate:nth-child(2) { background: #315d70; z-index: 2 }
+.route-slate:nth-child(3) { background: #244856; z-index: 3 }
+.route-slate:nth-child(4) { background: #18292f; z-index: 4 }
+.route-slate-final {
+  z-index: 5;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+.route-slate-final > img {
   height: clamp(2rem, 9vw, 9rem);
   width: auto;
   display: block;
 }
+.route-slate-final > span {
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.route-curtain.is-covering .route-slate {
+  transform: translateY(0);
+  transition-delay: var(--route-delay);
+}
+/* Same stagger on the way out. */
+.route-curtain.is-leaving .route-slate {
+  transform: translateY(-105%);
+  transition-delay: var(--route-leave);
+}
+.route-curtain.is-reset .route-slate {
+  transition: none !important;
+  transition-delay: 0ms !important;
+}
+body.motion-paused .route-slate { transition: none !important }
 
 /* Three scenes share the same title area, controls and baseline. */
 .landscape { background:#18292f }

@@ -248,10 +248,12 @@ async function navigate(url,{pop=false}={}){
   const restoreY=pop?(scrollPositions.get(requestedUrl)??0):0;
   scrollPositions.set(currentUrl,scrollY);
   if(menu.open)menu.close();
-  curtain.classList.remove('is-leaving');curtain.classList.add('is-covering');
+  curtain.classList.remove('is-leaving','is-reset');curtain.classList.add('is-covering');
   $('#route-label').textContent=agency ? (url.pathname.split('/')[1] || 'Home') : url.pathname==='/otherwhere/about/'?'A little less ordinary.':url.pathname==='/worlds/'?'Choose your elsewhere.':'Somewhere new.';
   try{
-    const [parsed]=await Promise.all([fetchPage(url),delay(state.motion?400:0)]);
+    const coverMs=agency?1100:400;
+    const leaveMs=agency?1100:650;
+    const [parsed]=await Promise.all([fetchPage(url),delay(state.motion?coverMs:0)]);
     if(sequence!==navigationSequence)return;
     clearTimeout(sceneTimer);sceneSequence++;
     const next=document.importNode($('#page-content',parsed),true);
@@ -274,8 +276,8 @@ async function navigate(url,{pop=false}={}){
     $('#announcement').textContent=`${document.title.replace(' — OTHERWHERE','')}. Page loaded.`;
     await delay(state.motion?90:0);if(sequence!==navigationSequence)return;
     curtain.classList.add('is-leaving');curtain.classList.remove('is-covering');
-    await delay(state.motion?650:0);if(sequence!==navigationSequence)return;
-    curtain.style.transition='none';curtain.classList.remove('is-leaving');void curtain.offsetHeight;curtain.style.transition='';navigating=false;
+    await delay(state.motion?leaveMs:0);if(sequence!==navigationSequence)return;
+    curtain.classList.add('is-reset');curtain.classList.remove('is-leaving');void curtain.offsetHeight;curtain.classList.remove('is-reset');navigating=false;
     requestScroll();
   }catch(error){if(sequence!==navigationSequence)return;navigating=false;location.assign(url.href);}
 }

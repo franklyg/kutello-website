@@ -16,9 +16,9 @@
   <link rel="preload" as="image" href="/assets/agency/portrait/relay.webp?v=ee9b2147c9" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/editorial.css?v=87b9e6f736">
-  <link rel="stylesheet" href="/agency.css?v=7eef82b4a3">
+  <link rel="stylesheet" href="/agency.css?v=f038dc85f9">
   <script src="/vendor/lucide.min.js" defer></script>
-  <script type="module" src="/app.js?v=7d8c86992f"></script>
+  <script type="module" src="/app.js?v=4db94119b7"></script>
 </head>
 <body data-page="services" data-world="1" data-site="kutello">
 <a class="skip-link" href="#page-content">Skip to content</a>
@@ -113,7 +113,16 @@
   </footer>
 </main>
 <div class="page-progress" aria-hidden="true"><i id="page-progress-fill"></i></div>
-<div class="route-curtain" id="route-curtain" aria-hidden="true"><img src="/assets/kutello.svg" alt="Kutello" width="584" height="159"><span id="route-label">Kutello</span></div>
+<div class="route-curtain" id="route-curtain" aria-hidden="true">
+  <i class="route-slate" style="--i:0" aria-hidden="true"></i>
+  <i class="route-slate" style="--i:1" aria-hidden="true"></i>
+  <i class="route-slate" style="--i:2" aria-hidden="true"></i>
+  <i class="route-slate" style="--i:3" aria-hidden="true"></i>
+  <div class="route-slate route-slate-final" style="--i:4">
+    <img src="/assets/kutello.svg" alt="Kutello" width="584" height="159">
+    <span id="route-label">Kutello</span>
+  </div>
+</div>
 <p class="sr-only" id="announcement" aria-live="polite"></p>
 <dialog class="site-menu" id="site-menu" aria-labelledby="menu-title">
   <div class="menu-head"><a class="wordmark" href="/" aria-label="Kutello home"><img src="/assets/kutello.svg" alt="Kutello" width="584" height="159"></a><button id="menu-close" class="text-button">Close <i data-lucide="x" aria-hidden="true"></i></button></div>
